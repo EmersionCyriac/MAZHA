@@ -117,10 +117,13 @@ html_content = r"""<!DOCTYPE html>
       border: 1px solid #dadce0;
     }
     table.doc-table td {
-      padding: 7px 10px;
+      padding: 6px 9px;
       border: 1px solid #dadce0;
       vertical-align: top;
     }
+    table.doc-table tr { page-break-inside: avoid; }
+    table.doc-table.compact { font-size: 8.3pt; }
+    table.doc-table.compact th, table.doc-table.compact td { padding: 4px 7px; }
     table.doc-table tr:nth-child(even) td { background: #fafafa; }
     .callout-green {
       background: #e6f4ea;
@@ -252,26 +255,90 @@ html_content = r"""<!DOCTYPE html>
         <td><code>1920 &times; 2640</code> 10m pixels; <i>K</i><sub>sat</sub> <code>2.38&ndash;7.68 mm/h</code> (<code>2.81&ndash;6.54 mm/h</code> cell avg); saprolite <code>5.69&ndash;11.52 m</code>.</td>
       </tr>
       <tr>
-        <td><strong>Rainfall &amp; Weather</strong></td>
-        <td>Kerala SW Daily Rain Gauges (<code>ERATTUPETTA-RH</code>, <code>F.C.S. Kanjirapally</code>, <code>Kozha</code>, <code>Pampadi Veloor</code>, <code>Kottayam</code>) + ECMWF ERA5-Land + NASA POWER + Open-Meteo <em>(replaces Earthdata GPM HDF5)</em>.</td>
-        <td><code>2,642&ndash;3,843 mm/yr</code> SW/NE monsoon gradient; 2001&ndash;2026 daily weather &amp; soil moisture (<code>38.5% / 34.8% / 42.6%</code>).</td>
+        <td><strong>Rainfall &amp; NASA Meteorology</strong></td>
+        <td><strong>NASA POWER</strong> (<code>2001&ndash;2026</code> daily open satellite assimilation: <code>PRECTOTCORR</code>, <code>T2M</code>, <code>RH2M</code>, solar radiation) + <strong>ECMWF ERA5-Land</strong> + official <strong>Kerala SW Daily Rain Gauges</strong> (<code>ERATTUPETTA-RH</code>, <code>F.C.S. Kanjirapally</code>, <code>Kozha</code>, <code>Pampadi Veloor</code>, <code>Kottayam</code>) + live <strong>Open-Meteo</strong>. <em>Why not NASA GPM IMERG V07? Raw Earthdata GPM IMERG HDF5 requires personal NASA Earthdata login credentials and cannot be fetched anonymously; open NASA POWER + ERA5 + SW rain gauges eliminate unverified synthetic rainfall while providing full 26-year daily calibration.</em></td>
+        <td><code>2,642&ndash;3,843 mm/yr</code> SW/NE monsoon gradient; 9,460 NASA POWER/ERA5 days; root-zone moisture (<code>38.5% / 34.8% / 42.6%</code>).</td>
       </tr>
       <tr>
-        <td><strong>Water Table &amp; River Telemetry</strong></td>
-        <td>GoI NWDP KSGWD + CGWB (87 deduplicated Kriging wells, 281 weekly DWLRs 2021&ndash;2026, 300 monthly wells 2001&ndash;2026) + HydroSHEDS v10 (230 reaches) + CWC gauges.</td>
-        <td><strong>20 mapped stations:</strong> 10 Nov 2026 6-hr DWLRs, 2 CWC river gauges (<code>KIDANGOOR</code> &amp; <code>KALATHUKADAVU</code>), 6 inside-grid KSGWD monthly wells, <code>PALA</code> (2021&ndash;22), <code>ERATTUPETTA-RH</code>.</td>
+        <td><strong>CGWB, KSGWD &amp; CWC Water Monitoring</strong></td>
+        <td>Official GoI <strong>NWDP</strong> telemetry &amp; field observations from the central <strong>CGWB (Central Ground Water Board)</strong> (6 automated DWLRs + 70 quarterly manual wells across the Kriging box) and state <strong>KSGWD / SGWD (Kerala State Ground Water Dept.)</strong> (4 healthy automated DWLRs + 27 monthly observation/piezometer wells), fused with <strong>HydroSHEDS v10</strong> (230 reaches) and <strong>CWC</strong> river gauges.</td>
+        <td><strong>87 deduplicated Kriging wells</strong> (24 CGWB + 11 KSGWD strictly inside 25&times;30 grid); <strong>281 weekly DWLR weeks</strong> (2021&ndash;2026); <strong>300 monthly KSGWD months</strong> (2001&ndash;2026).</td>
       </tr>
     </tbody>
   </table>
 
-  <h2 class="section-heading">4. How Our Telemetry Covers the 25 &times; 30 Focus Map</h2>
-  <p>In the actual Government of India NWDP network, automated <strong>6-hourly DWLR</strong> sensors ring the Meenachil basin (<code>Kidangoor_1</code>, <code>Pampady_1</code>, <code>Kuravilangad_1</code>, <code>Poonjar_1</code>, <code>Ettumannur_1</code>, <code>Karimkunnam2_1</code>, <code>Kudiyathoor</code>, <code>BW 120</code>, <code>KL047 Vijayapuram</code>, <code>KL062 Velliyamattom</code>), while central Pala, Mutholy, Cherpunkal, and Bharananganam have no permanent automated DWLR piezometer. To ensure full valley visibility without inventing sensor values, MAZHA plots:</p>
-  <ul>
-    <li><strong>10 Automated 6-Hourly DWLR Piezometers (Purple 📡):</strong> Updated through <code>2026-11-30</code> (<code>1.18 m</code> at <code>Karimkunnam2_1</code> correctly flagged <code>MASKED &lt; 2m</code>; others <code>2.77&ndash;6.44 m</code>).</li>
-    <li><strong>2 Active 2026 CWC River Telemetry Stations (Blue 🌊):</strong> <code>KIDANGOOR</code> (<code>14.38 m&sup3;/s</code>, <code>2026-11-26</code>) and <code>KALATHUKADAVU</code> (<code>2.60 m&sup3;/s</code>, <code>2026-10-31</code>).</li>
-    <li><strong>6 Active Inside-Grid KSGWD Monthly Wells (Teal 💧):</strong> <code>KLKTMSPZ07</code> (Pala MG HSS: <code>5.48 m</code>), <code>KLKTMPZBW09</code> (Cherpunkal: <code>4.86 m</code>), <code>KLKTMPZBW13</code> (Payyanikulam: <code>2.92 m</code>), <code>KLKTMPZBW21</code> (Ezhacherry: <code>4.74 m</code>), <code>KLKTMOW10</code> (Neeloor: <code>5.85 m</code>), and <code>KLKTMOW19</code> (Poonjar: <code>2.31 m</code>).</li>
-    <li><strong>2 Kerala SW Historic / Rain Reference Stations (Slate):</strong> <code>PALA</code> hourly river telemetry (<code>6.50 m</code> last stage, 15,771 rows 2021&ndash;2022) and <code>ERATTUPETTA-RH</code> daily rain gauge (<code>3,843.3 mm/yr</code>).</li>
-  </ul>
+  <h2 class="section-heading">4. Complete Well &amp; Telemetry Network Across the 25 &times; 30 Focus Map</h2>
+  <p>In the real GoI NWDP network, automated <strong>6-hourly DWLR</strong> piezometers ring the Meenachil perimeter (<strong>6 CGWB</strong> + <strong>4 KSGWD</strong> active in Nov 2026), while inside the central Pala&ndash;Mutholy&ndash;Bharananganam corridor, groundwater levels are measured by <strong>6 active KSGWD monthly observation/piezometer wells</strong> (through April 2026) and <strong>24 CGWB quarterly monitoring wells</strong>, alongside <strong>2 active CWC river gauges</strong> and <strong>2 Kerala SW historic/rain gauges</strong>. Three faulty KSGWD telemetry nodes (<code>KL052 Poonjar Vadakkekara</code>, <code>KL055 Veliyanoor</code>, <code>KL056 Moongakuzhy</code>) emitting stuck/sentinel values (<code>26.6&ndash;32.7 / -99.9</code>) are excluded by automated QC.</p>
+
+  <table class="doc-table compact">
+    <thead>
+      <tr>
+        <th style="width: 24%;">6-Hr DWLR (Nov 2026)</th>
+        <th style="width: 18%;">Agency</th>
+        <th style="width: 20%;">Coordinates</th>
+        <th style="width: 12%;">DTWL (bgl)</th>
+        <th style="width: 14%;">Timestamp</th>
+        <th style="width: 12%;">Zone / Mask</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Kidangoor_1</strong></td><td>CGWB</td><td>9.6694, 76.6111</td><td>3.19 m</td><td>2026-11-30</td><td>Inside Grid &bull; ACTIVE</td></tr>
+      <tr><td><strong>Pampady_1</strong></td><td>CGWB</td><td>9.6736, 76.7958</td><td>3.91 m</td><td>2026-11-30</td><td>Inside Grid &bull; ACTIVE</td></tr>
+      <tr><td><strong>Kuravilangad_1</strong></td><td>CGWB</td><td>9.7583, 76.5750</td><td>4.05 m</td><td>2026-11-30</td><td>Perimeter &bull; ACTIVE</td></tr>
+      <tr><td><strong>Poonjar_1</strong></td><td>CGWB</td><td>9.6738, 76.8254</td><td>5.64 m</td><td>2026-11-30</td><td>Perimeter &bull; ACTIVE</td></tr>
+      <tr><td><strong>Ettumannur_1</strong></td><td>CGWB</td><td>9.66884, 76.55646</td><td>6.05 m</td><td>2026-11-30</td><td>Perimeter &bull; ACTIVE</td></tr>
+      <tr><td><strong>Karimkunnam2_1</strong></td><td>CGWB</td><td>9.8494, 76.6872</td><td><strong>1.18 m</strong></td><td>2026-11-30</td><td>Perimeter &bull; <strong>MASKED (&lt;2m)</strong></td></tr>
+      <tr><td><strong>Kudiyathoor</strong></td><td>KSGWD (SGWD)</td><td>9.81861, 76.81556</td><td>4.36 m</td><td>2026-11-30</td><td>Perimeter &bull; ACTIVE</td></tr>
+      <tr><td><strong>BW 120</strong></td><td>KSGWD (SGWD)</td><td>9.8500, 76.56667</td><td>4.80 m</td><td>2026-11-25</td><td>Perimeter &bull; ACTIVE</td></tr>
+      <tr><td><strong>KL047 Vijayapuram</strong></td><td>KSGWD (SGWD)</td><td>9.58611, 76.5580</td><td>6.44 m</td><td>2026-11-23</td><td>Perimeter &bull; ACTIVE</td></tr>
+      <tr><td><strong>KL062 Velliyamattom</strong></td><td>KSGWD (SGWD)</td><td>9.84611, 76.83056</td><td>2.77 m</td><td>2026-11-23</td><td>Perimeter &bull; ACTIVE</td></tr>
+    </tbody>
+  </table>
+
+  <table class="doc-table compact">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Inside-Grid KSGWD / CWC Station</th>
+        <th style="width: 24%;">Agency &amp; Sensor Type</th>
+        <th style="width: 20%;">Coordinates</th>
+        <th style="width: 16%;">Latest Reading</th>
+        <th style="width: 16%;">Date / Cadence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>KLKTMSPZ07</strong> (Pala MG HSS)</td><td>KSGWD Shallow Piezometer (7.3 m)</td><td>9.71409, 76.68280</td><td>5.48 m bgl</td><td>2026-04-04 (59 obs)</td></tr>
+      <tr><td><strong>KLKTMPZBW09</strong> (Cherpunkal)</td><td>KSGWD Bore Well (45.0 m)</td><td>9.68564, 76.64253</td><td>4.86 m bgl</td><td>2026-04-04 (277 obs)</td></tr>
+      <tr><td><strong>KLKTMPZBW13</strong> (Payyanikulam)</td><td>KSGWD Bore Well (45.0 m)</td><td>9.68157, 76.74162</td><td>2.92 m bgl</td><td>2026-04-04 (273 obs)</td></tr>
+      <tr><td><strong>KLKTMPZBW21</strong> (Ezhacherry)</td><td>KSGWD Bore Well (30.0 m)</td><td>9.76983, 76.68573</td><td>4.74 m bgl</td><td>2026-04-04 (272 obs)</td></tr>
+      <tr><td><strong>KLKTMOW10</strong> (Neeloor)</td><td>KSGWD Dug Well (8.7 m)</td><td>9.80035, 76.72759</td><td>5.85 m bgl</td><td>2026-04-04 (290 obs)</td></tr>
+      <tr><td><strong>KLKTMOW19</strong> (Poonjar LP School)</td><td>KSGWD Dug Well (5.29 m)</td><td>9.67222, 76.81445</td><td>2.31 m bgl</td><td>2025-07-01 (273 obs)</td></tr>
+      <tr><td><strong>KIDANGOOR (CWC)</strong></td><td>CWC Daily Stage &amp; Discharge</td><td>9.67500, 76.60278</td><td>14.38 m&sup3;/s (h=0.80 m)</td><td>2026-11-26 09:00</td></tr>
+      <tr><td><strong>KALATHUKADAVU (CWC)</strong></td><td>CWC Daily Discharge Gauge</td><td>9.71972, 76.77833</td><td>2.60 m&sup3;/s (h=23.0 m)</td><td>2026-10-31 08:00</td></tr>
+      <tr><td><strong>PALA River Telemetry</strong></td><td>Kerala SW Hourly Telemetry (Hist.)</td><td>9.70111, 76.68222</td><td>6.50 m stage</td><td>2022-11-25 (15,771 rows)</td></tr>
+      <tr><td><strong>ERATTUPETTA-RH Rain</strong></td><td>Kerala SW Daily Rain Gauge</td><td>9.68667, 76.77639</td><td>3,843.3 mm/yr mean</td><td>2023-12-19 (4,554 days)</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size: 9pt; margin-bottom: 4px;"><strong>All 24 CGWB Quarterly Observation Wells Inside the 25 &times; 30 Focus Grid</strong> (sampled Apr 2022&ndash;Apr 2023; combined with 11 inside-grid &amp; perimeter KSGWD wells in UTM 43N Ordinary Kriging; note CGWB <code>Punjar</code> at <code>0.07 m</code> drives cell #148&rsquo;s <code>1.98 m</code> year-round waterlogging mask, while earlier KSGWD wells <code>KLKTMOW18</code> Pala HS, <code>KLKTMOW21</code> Uzhavoor, <code>KLKTMOW24</code> Ramapuram, <code>KLKTMPZBW27</code> Thalanadu, and <code>KLKTMPZBW28</code> also contribute multi-year Kriging depth averages):</p>
+  <table class="doc-table compact">
+    <thead>
+      <tr>
+        <th>CGWB Well</th><th>Lat, Lon</th><th>DTWL</th>
+        <th>CGWB Well</th><th>Lat, Lon</th><th>DTWL</th>
+        <th>CGWB Well</th><th>Lat, Lon</th><th>DTWL</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Edamaruku</strong></td><td>9.7400, 76.7636</td><td>2.97 m</td><td><strong>Kadaplamattom</strong></td><td>9.7150, 76.6092</td><td>5.10 m</td><td><strong>Kidangoor</strong></td><td>9.6694, 76.6111</td><td>4.00 m</td></tr>
+      <tr><td><strong>Kidangur-R1</strong></td><td>9.6667, 76.6086</td><td>4.00 m</td><td><strong>Kollappally</strong></td><td>9.7644, 76.6997</td><td>4.14 m</td><td><strong>Kozhuvanal</strong></td><td>9.6500, 76.6583</td><td>4.61 m</td></tr>
+      <tr><td><strong>Kummannur</strong></td><td>9.6883, 76.6217</td><td>5.44 m</td><td><strong>Marangattu palli</strong></td><td>9.7411, 76.6144</td><td>2.32 m</td><td><strong>Melukavu Mattom</strong></td><td>9.7853, 76.7617</td><td>4.77 m</td></tr>
+      <tr><td><strong>Mutholi</strong></td><td>9.6928, 76.6567</td><td>5.82 m</td><td><strong>Narianganam</strong></td><td>9.7297, 76.7389</td><td>2.85 m</td><td><strong>Palai</strong></td><td>9.7111, 76.6806</td><td>4.19 m</td></tr>
+      <tr><td><strong>Panackapalam Jn</strong></td><td>9.6997, 76.7583</td><td>5.15 m</td><td><strong>Ponad</strong></td><td>9.7375, 76.6700</td><td>9.34 m</td><td><strong>Poonjar</strong></td><td>9.6736, 76.7958</td><td>5.68 m</td></tr>
+      <tr><td><strong>Pravithanam</strong></td><td>9.7458, 76.7014</td><td>4.55 m</td><td><strong>Punjar</strong></td><td>9.6667, 76.8000</td><td><strong>0.07 m</strong></td><td><strong>Ramapuram (R1)</strong></td><td>9.8000, 76.6500</td><td>4.22 m</td></tr>
+      <tr><td><strong>Teekoy</strong></td><td>9.6994, 76.8089</td><td>3.79 m</td><td><strong>Thidanad</strong></td><td>9.6575, 76.7706</td><td>4.03 m</td><td><strong>Urulikunnam</strong></td><td>9.6417, 76.7194</td><td>2.81 m</td></tr>
+      <tr><td><strong>Uzhavoor (R1)</strong></td><td>9.7919, 76.6108</td><td>2.72 m</td><td><strong>Vailkanampara</strong></td><td>9.6681, 76.7819</td><td>4.84 m</td><td><strong>Veyilnanampara</strong></td><td>9.6717, 76.7808</td><td>5.24 m</td></tr>
+    </tbody>
+  </table>
 
   <h2 class="section-heading">5. AI Validation &amp; Hydrogeological Forecasts (Zero Leakage)</h2>
   <div class="callout-blue">
