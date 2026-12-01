@@ -123,7 +123,7 @@ function setSimMode(mode) {
 let latestOptimizedSites = [];
 let latestIotData = null;
 let mlMetricsData = {
-  spatial_ai: { accuracy_pct: 92.78 },
+  spatial_ai: { accuracy_pct: 92.22 },
   temporal_ai: { r2: 0.8229, rmse_cm: 45.7, mae_cm: 32.3 }
 };
 
@@ -1370,7 +1370,7 @@ function openAuditModal() {
     ? ` (Plus Code: ${activeSite.sample_plus_codes[0]})`
     : "";
 
-  const spAcc = mlMetricsData?.spatial_ai?.accuracy_pct ?? 92.78;
+  const spAcc = mlMetricsData?.spatial_ai?.accuracy_pct ?? 92.22;
   const tmR2 = mlMetricsData?.temporal_ai?.r2 ?? 0.8229;
   const tmRmse = mlMetricsData?.temporal_ai?.rmse_cm ?? 45.7;
 
@@ -1435,7 +1435,7 @@ function openAuditModal() {
         </table>
 
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; font-size: 0.78rem; color: #64748b;">
-          <strong>സാക്ഷ്യപ്പെടുത്തൽ കുറിപ്പ്:</strong> ഡബ്ല്യു.ആർ.ഐ (WRI) VWBA 2.0 പ്രോട്ടോക്കോൾ പ്രകാരം തയ്യാറാക്കിയത്. യഥാർത്ഥ ഉപഗ്രഹ/സർക്കാർ നിരീക്ഷണ ഡാറ്റ (Copernicus 30m DEM, ESA WorldCover 10m, ISRIC SoilGrids 250m, NWDP CGWB/KSGWD) ഉപയോഗിച്ച് പരിശോധിച്ചത്.
+          <strong>സാക്ഷ്യപ്പെടുത്തൽ കുറിപ്പ്:</strong> ഡബ്ല്യു.ആർ.ഐ (WRI) VWBA 2.0 പ്രോട്ടോക്കോൾ പ്രകാരം തയ്യാറാക്കിയത്. യഥാർത്ഥ ഉപഗ്രഹ/സർക്കാർ നിരീക്ഷണ ഡാറ്റ (Copernicus 30m DEM, Google Dynamic World V1 10m, ISRIC SoilGrids 250m, NWDP CGWB/KSGWD) ഉപയോഗിച്ച് പരിശോധിച്ചത്.
         </div>
       </div>
     `;
@@ -1494,7 +1494,7 @@ function openAuditModal() {
         </table>
 
         <div style="font-size: 0.74rem; color: #94a3b8; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
-          * Grounded 100% in empirical observations: Copernicus GLO-30 DEM, ESA WorldCover 10m, ISRIC SoilGrids 250m, HydroRIVERS v10, Google Open Buildings V3, Kerala SW Rain Gauges, ERA5/NASA POWER, and GoI NWDP CGWB/KSGWD/CWC telemetry.
+          * Grounded 100% in empirical observations: Copernicus GLO-30 DEM, Google Dynamic World V1 10m, ISRIC SoilGrids 250m, HydroRIVERS v10, Google Open Buildings V3, Kerala SW Rain Gauges, ERA5/NASA POWER, and GoI NWDP CGWB/KSGWD/CWC telemetry.
         </div>
       </div>
     `;
