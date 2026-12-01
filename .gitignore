@@ -14,6 +14,9 @@ __pycache__/
 *$py.class
 *.log
 
+# Raw large geospatial/hydrological downloads (keep locally, built artifacts live in data/)
+data/raw/
+
 # Vercel & IDE
 .vercel/
 .idea/

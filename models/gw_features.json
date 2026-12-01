@@ -2,19 +2,48 @@
   "features": [
     "sin_doy",
     "cos_doy",
-    "rain_imerg_mm",
+    "rain_era5_mm",
+    "rain_2wk_sum_mm",
     "rain_4wk_sum_mm",
     "temp_c",
     "et_mm",
-    "extraction_qp_mm",
-    "natural_recharge_rn_mm",
-    "mazha_recharge_rm_mm",
+    "soil_moisture_0_7cm",
+    "soil_moisture_7_28cm",
+    "cwc_kidangoor_q_lag1",
     "gw_depth_lag1",
     "gw_depth_lag2"
   ],
+  "feature_importances": {
+    "sin_doy": 0.0108,
+    "cos_doy": 0.0059,
+    "rain_era5_mm": 0.012,
+    "rain_2wk_sum_mm": 0.0167,
+    "rain_4wk_sum_mm": 0.1373,
+    "temp_c": 0.0243,
+    "et_mm": 0.0566,
+    "soil_moisture_0_7cm": 0.0461,
+    "soil_moisture_7_28cm": 0.0708,
+    "cwc_kidangoor_q_lag1": 0.0157,
+    "gw_depth_lag1": 0.5534,
+    "gw_depth_lag2": 0.0505
+  },
   "metrics": {
-    "r2": 0.75,
-    "rmse_m": 0.176,
-    "mae_m": 0.084
+    "r2": 0.8229,
+    "rmse_m": 0.457,
+    "rmse_cm": 45.7,
+    "mae_m": 0.323,
+    "mae_cm": 32.3,
+    "n_train": 176,
+    "embargo_weeks": 7,
+    "n_test": 90,
+    "train_window": "2021-05-02 to 2024-12-15",
+    "test_window": "2025-02-09 to 2026-11-22",
+    "leakage_protocol": "Chronological Split with 7-week Purge Embargo (Real DWLR 2021-2026)",
+    "monthly_25yr_benchmark": {
+      "r2": 0.638,
+      "rmse_cm": 47.9,
+      "mae_cm": 35.6,
+      "n_test_months": 81
+    }
   }
 }

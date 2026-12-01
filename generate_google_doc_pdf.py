@@ -6,10 +6,9 @@ Uses headless Google Chrome to produce pixel-perfect rendering with KaTeX mathem
 
 import os
 import subprocess
-import fitz
 
 OUTPUT_HTML = "/tmp/mazha_google_doc.html"
-OUTPUT_PDF_ARTIFACT = "/home/emersion/.gemini/antigravity/brain/7b31d196-cfa7-4b63-b129-ce97b6990cf1/MAZHA_Mathematical_Calculations_Manual.pdf"
+OUTPUT_PDF_ARTIFACT = "/home/emersion/.gemini/antigravity/brain/d61ca359-20cf-4560-a5ca-6bf5318c0dd8/MAZHA_Mathematical_Calculations_Manual.pdf"
 OUTPUT_PDF_PROJECT = "/home/emersion/mazha/MAZHA_Mathematical_Calculations_Manual.pdf"
 OUTPUT_PDF_PUBLIC = "/home/emersion/mazha/public/docs/MAZHA_Mathematical_Calculations_Manual.pdf"
 
@@ -310,7 +309,7 @@ html_content = r"""<!DOCTYPE html>
       <div class="meta-item"><span class="meta-label">Project:</span><span class="meta-val">MAZHA AI Water Banking Digital Twin</span></div>
       <div class="meta-item"><span class="meta-label">Study Basin:</span><span class="meta-val">Meenachil River Basin, Kottayam, Kerala</span></div>
       <div class="meta-item"><span class="meta-label">Target Standard:</span><span class="meta-val">WRI / Google VWBA 2.0 (&lt; ₹50/kL)</span></div>
-      <div class="meta-item"><span class="meta-label">Satellite EO:</span><span class="meta-val">NASA GPM IMERG, Google Open Buildings V3</span></div>
+      <div class="meta-item"><span class="meta-label">Satellite &amp; Sensor EO:</span><span class="meta-val">Copernicus GLO-30, Open Buildings V3, ESA WorldCover 10m, SoilGrids 250m, ERA5 / NASA POWER, NWDP</span></div>
       <div class="meta-item"><span class="meta-label">Baseline Sy:</span><span class="meta-val">0.02 (Conservative Hard-Rock Norm)</span></div>
       <div class="meta-item"><span class="meta-label">Social Discount:</span><span class="meta-val">6.0% (10-Year Lifecycle Horizon)</span></div>
     </div>
@@ -318,53 +317,53 @@ html_content = r"""<!DOCTYPE html>
 
   <!-- SECTION 1 -->
   <h2 class="section-heading">1. Data Ingestion & Physical Safety Constraints</h2>
-  <p>To ensure high credibility for the <strong>Google Climate Board</strong> and regional state authorities (SGWD/CGWB), MAZHA couples multi-source Earth Observation datasets with unbending physics-informed boundary conditions.</p>
+  <p>To ensure complete empirical auditability for the <strong>Google Climate Board</strong> and regional state authorities (KSGWD / CGWB / CWC), MAZHA ingests verified real-world Earth Observation rasters and official Government of India NWDP sensor streams coupled with strict physical safety boundaries (<strong>zero synthetic datasets</strong>).</p>
 
   <table class="doc-table">
     <thead>
       <tr>
-        <th style="width: 25%;">Dataset Layer</th>
-        <th style="width: 25%;">Authoritative Source</th>
-        <th style="width: 20%;">Resolution</th>
-        <th style="width: 30%;">Hydrological Function</th>
+        <th style="width: 24%;">Dataset Layer</th>
+        <th style="width: 32%;">Verified Empirical Source</th>
+        <th style="width: 18%;">Resolution</th>
+        <th style="width: 26%;">Hydrological Function</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>Precipitation Depth ($P$)</strong></td>
-        <td>NASA GPM IMERG V07</td>
-        <td>0.1° (~10km) / NRT Hourly</td>
-        <td>Provides event precipitation depth and multi-week Antecedent Moisture Conditions (AMC).</td>
+        <td>Kerala SW Daily Gauges (ERATTUPETTA-RH, Kozha, Kottayam, Pampadi, Kanjirapally) + ERA5-Land &amp; NASA POWER</td>
+        <td>Station Gauge &amp; 0.1° Daily</td>
+        <td>Provides IDW basin rainfall gradients ($2,642 - 3,843\text{ mm/yr}$), daily ET0, and root-zone soil moisture (<em>replaces login-gated GPM IMERG HDF5</em>).</td>
       </tr>
       <tr>
         <td><strong>Catchment Footprints ($A$)</strong></td>
-        <td>Google Open Buildings V3</td>
+        <td>Google Open Buildings V3 (S2-3b1, 375,846 Meenachil polygons)</td>
         <td>Sub-meter Polygon</td>
-        <td>Extracts metric rooftop capture polygons across schools, colleges, and municipal buildings.</td>
+        <td>Extracts metric rooftop capture polygons &amp; Plus Codes across colleges, municipal hubs, and homesteads.</td>
       </tr>
       <tr>
         <td><strong>Land Use / Cover (LULC)</strong></td>
-        <td>Google Dynamic World</td>
+        <td>ESA WorldCover 10m v200 (Sentinel-2) + Open Buildings Density</td>
         <td>10m Sentinel-2</td>
-        <td>Assigns SCS Runoff Curve Numbers ($CN$) for built-up, rubber, homesteads, and forests.</td>
+        <td>Assigns area-weighted USDA TR-55 Curve Numbers ($CN$) across forests, rubber, homesteads, and urban towns (<em>open replacement for Earth Engine Dynamic World</em>).</td>
       </tr>
       <tr>
-        <td><strong>Topography & Slope ($\theta$)</strong></td>
-        <td>Copernicus DEM / SRTM</td>
+        <td><strong>Topography &amp; Slope ($\theta$)</strong></td>
+        <td>Copernicus DEM GLO-30 COG (AWS Open Data)</td>
         <td>30m Grid</td>
-        <td>Computes cell gradients; enforces the mandatory <strong>$\theta \le 20.0^\circ$ safe recharge mask</strong>.</td>
+        <td>Computes 3×3 Horn gradients; enforces the mandatory <strong>$\theta \le 20.0^\circ$ safe recharge mask</strong>.</td>
       </tr>
       <tr>
-        <td><strong>Saprolite Depth ($z_w$)</strong></td>
-        <td>TGWD Borehole Lithologs</td>
-        <td>In-situ Lithology</td>
-        <td>Defines permeable unconfined aquifer ceiling (laterite weathering layer 4m to 14m).</td>
+        <td><strong>Saprolite Depth ($z_w$) &amp; Soils</strong></td>
+        <td>KSGWD Measured Dug-Well Depths ($3.51-12.25\text{ m}$) + ISRIC SoilGrids 250m (Saxton-Rawls $K_s$)</td>
+        <td>19 Dug Wells &amp; 250m Grid</td>
+        <td>Defines unconfined weathered laterite thickness and texture-derived permeability ($2.4 - 7.7\text{ mm/hr}$).</td>
       </tr>
       <tr>
-        <td><strong>Water Table (DTWL)</strong></td>
-        <td>Kerala SGWD DWLR Network</td>
-        <td>Hourly Telemetry</td>
-        <td>Monitors vadose zone deficit; triggers <strong>waterlogging lockout if $\text{DTWL} &lt; 2.0\text{ m}$</strong>.</td>
+        <td><strong>Water Table (DTWL) &amp; River Flow</strong></td>
+        <td>GoI NWDP KSGWD + CGWB DWLR/Manual Wells + CWC Kidangoor &amp; Kalathukadavu Gauges (2001–Nov 2026)</td>
+        <td>6-Hourly DWLR / Monthly</td>
+        <td>Maps Ordinary Kriging DTWL &amp; variance; enforces <strong>waterlogging lockout if $\text{DTWL} &lt; 2.0\text{ m}$</strong>.</td>
       </tr>
     </tbody>
   </table>
@@ -402,13 +401,13 @@ html_content = r"""<!DOCTYPE html>
       <tr>
         <td>$P$</td>
         <td>Annual or event rainfall depth</td>
-        <td>$P = \text{Rainfall (mm)} / 1000$ (NASA GPM IMERG)</td>
+        <td>$P = \text{Rainfall (mm)} / 1000$ (Kerala SW Gauges IDW / ERA5)</td>
         <td>Meters ($\text{m}$)</td>
       </tr>
       <tr>
         <td>$A$</td>
         <td>Rooftop catchment footprint area</td>
-        <td>Google Open Buildings V3 polygons</td>
+        <td>Google Open Buildings V3 polygons (confidence $\ge 0.75$)</td>
         <td>Square meters ($\text{m}^2$)</td>
       </tr>
       <tr>
@@ -428,21 +427,20 @@ html_content = r"""<!DOCTYPE html>
 
   <!-- Worked Example Box -->
   <div class="worked-example-box">
-    <div class="example-title"><span>📐</span> Step-by-Step Numerical Walkthrough: St. Thomas College & Cathedral Campus, Pala</div>
-    <p><strong>Baseline Inputs:</strong></p>
+    <div class="example-title"><span>📐</span> Step-by-Step Numerical Walkthrough: St. Thomas College &amp; Cathedral Campus, Pala</div>
+    <p><strong>Verified Empirical Inputs:</strong></p>
     <ul>
-      <li>Annual Rainfall ($P$): $2,840\text{ mm} \implies P = 2.840\text{ m}$</li>
-      <li>Rooftop Area ($A$): $5,800\text{ m}^2$ (Extracted from Google Open Buildings footprint)</li>
-      <li>Roof Material ($C_r$): Reinforced Concrete ($0.85$)</li>
-      <li>System Efficiency ($\eta$): Dual-chamber sand/gravel filter ($0.82$)</li>
+      <li>Annual Rainfall ($P$): $3,281.2\text{ mm} \implies P = 3.2812\text{ m}$ (IDW over Kerala SW daily gauges)</li>
+      <li>Rooftop Area ($A$): $30,535.3\text{ m}^2$ (73 Google Open Buildings V3 polygons within 250m, e.g., <code>6JXRPM7M+G583</code>)</li>
+      <li>Roof Material ($C_r$): Reinforced Concrete ($0.85$) &bull; System Efficiency ($\eta$): $0.82$</li>
+      <li>Pre-Monsoon Aquifer Depth: $5.46\text{ m bgl}$ (Nearest KSGWD Piezometer <code>KLKTMSPZ07</code>, $0.2\text{ km}$)</li>
     </ul>
-    <p><strong>Substitution & Calculation:</strong></p>
-    $$V_h = 2.840\text{ m} \times 5,800\text{ m}^2 \times 0.85 \times 0.82$$
-    $$V_h = 16,472\text{ m}^3 \times 0.85 \times 0.82 = 14,001.2 \times 0.82 = \mathbf{11,480.98\text{ kL/year}}$$
-    <p><strong>Volumetric Conversion to Crore Litres:</strong></p>
-    $$\text{Volume in Litres} = 11,480.98\text{ kL} \times 1,000 = 11,480,984\text{ L/yr} \implies \mathbf{1.15\text{ Crore Litres / Year}}$$
+    <p><strong>Gross Catchment Yield &amp; Vadose Storage Cap:</strong></p>
+    $$V_h = 3.2812\text{ m} \times 30,535.3\text{ m}^2 \times 0.85 \times 0.82 = \mathbf{69,834.1\text{ kL/year}} \ (\mathbf{6.98\text{ Cr Litres/yr}})$$
+    <p>Across the 400 m community aquifer dispersion cone ($A_{\text{zone}} = \pi \cdot 400^2 = 502,655\text{ m}^2$), available vadose storage room above the $2.0\text{ m}$ waterlogging mask caps physical subsurface recharge at $V_{\text{mazha}} = (5.46 - 2.0) \times 0.02 \times 502,655 = \mathbf{34,763.1\text{ kL/yr}}$, giving net incremental benefit over $10\%$ passive percolation ($V_{\text{base}} = 10,019.2\text{ kL/yr}$):</p>
+    $$VWB_{\text{annual}} = V_{\text{mazha}} - V_{\text{base}} = 34,763.1 - 10,019.2 = \mathbf{24,743.9\text{ kL/year}}$$
     <div class="callout-blue" style="margin: 8px 0 0 0; padding: 8px 12px;">
-      <strong>Dashboard Verified Output:</strong> Displays <code>11,481 kL (1.15 Crore Litres / Year)</code>
+      <strong>Dashboard Verified Output:</strong> Displays <code>69,829–69,834 kL</code> gross yield and <code>24,744 kL/yr</code> vadose-capped Net VWBA Credit
     </div>
   </div>
 
@@ -477,43 +475,43 @@ html_content = r"""<!DOCTYPE html>
         <td>$x_2$</td>
         <td><strong>Weathering Thickness ($z_w$)</strong></td>
         <td><strong>0.15</strong></td>
-        <td>TGWD Borehole Logs</td>
-        <td>$x_2 = \min(1.0, z_w / 12.0\text{ m})$ (Saprolite volume)</td>
+        <td>KSGWD Dug-Well Depths</td>
+        <td>$x_2 = \min(1.0, z_w / 12.0\text{ m})$ ($3.51-12.25\text{ m}$)</td>
       </tr>
       <tr>
         <td>$x_3$</td>
         <td><strong>Precipitation Depth ($P$)</strong></td>
         <td><strong>0.15</strong></td>
-        <td>NASA GPM IMERG</td>
-        <td>$x_3 = \min(1.0, P / 3500\text{ mm})$</td>
+        <td>Kerala SW Rain Gauges / ERA5</td>
+        <td>$x_3 = \min(1.0, P / 3800\text{ mm})$</td>
       </tr>
       <tr>
         <td>$x_4$</td>
         <td><strong>Soil Permeability ($K_s$)</strong></td>
         <td><strong>0.15</strong></td>
-        <td>Kerala Agri Soil Survey</td>
-        <td>$x_4 = \min(1.0, K_s / 40\text{ mm/hr})$ (Lateritic loams)</td>
+        <td>ISRIC SoilGrids 250m (Saxton-Rawls)</td>
+        <td>$x_4 = \min(1.0, K_s / 8.0\text{ mm/hr})$ ($2.4-7.7\text{ mm/hr}$)</td>
       </tr>
       <tr>
         <td>$x_5$</td>
         <td><strong>Groundwater Depth (DTWL)</strong></td>
         <td><strong>0.10</strong></td>
-        <td>SGWD DWLR Sensors</td>
-        <td>$x_5 = \min(1.0, (\text{DTWL} - 2.0) / 10.0)$ (Available head)</td>
+        <td>KSGWD + CGWB Kriged Wells</td>
+        <td>$x_5 = \min(1.0, (\text{DTWL}_{\text{pre}} - 2.0) / 6.0)$ (Available head)</td>
       </tr>
       <tr>
         <td>$x_6$</td>
         <td><strong>Drainage Density ($D_d$)</strong></td>
         <td><strong>0.10</strong></td>
-        <td>Meenachil HydroSHEDS</td>
-        <td>Proximity to river and secondary streams ($0.0 - 1.0$)</td>
+        <td>HydroSHEDS HydroRIVERS v10</td>
+        <td>River distance ($\text{km}$) + density ($230$ segments)</td>
       </tr>
       <tr>
         <td>$x_7$</td>
         <td><strong>Land Use / Cover</strong></td>
         <td><strong>0.10</strong></td>
-        <td>Google Dynamic World</td>
-        <td>Built-up: 0.90 &bull; Cropland: 0.75 &bull; Dense Forest: 0.40</td>
+        <td>ESA WorldCover 10m + Open Buildings</td>
+        <td>Urban: 0.90 &bull; Homestead: 0.75 &bull; Rubber: 0.60 &bull; Forest: 0.35</td>
       </tr>
     </tbody>
   </table>
@@ -664,14 +662,14 @@ html_content = r"""<!DOCTYPE html>
     <tbody>
       <tr>
         <td>$\text{CapEx}$</td>
-        <td>Capital expenditure</td>
-        <td>₹85,000</td>
-        <td>Gutters, first-flush diverter, dual-chamber filter, injection well.</td>
+        <td>Capital expenditure (9 shafts &times; ₹85,000)</td>
+        <td>₹7,65,000</td>
+        <td>Gutters, first-flush diverter, dual-chamber filters, 9 campus injection wells.</td>
       </tr>
       <tr>
         <td>$\text{OpEx}_t$</td>
-        <td>Annual operating & maintenance</td>
-        <td>$5\% \text{ of CapEx} = ₹4,250/\text{yr}$</td>
+        <td>Annual operating &amp; maintenance</td>
+        <td>$5\% \text{ of CapEx} = ₹38,250/\text{yr}$</td>
         <td>Pre-monsoon desilting, filter media replacement, pipe flushing.</td>
       </tr>
       <tr>
@@ -691,21 +689,21 @@ html_content = r"""<!DOCTYPE html>
 
   <!-- Worked Example Box -->
   <div class="worked-example-box">
-    <div class="example-title"><span>📐</span> Step-by-Step Numerical Walkthrough: Levelized Unit Cost Calculation</div>
+    <div class="example-title"><span>📐</span> Step-by-Step Numerical Walkthrough: St. Thomas College Levelized Cost</div>
     <p><strong>1. Present Value of Annuity Factor ($\text{PVIFA}_{6\%, 10\text{yr}}$):</strong></p>
     $$\text{PVIFA}_{6\%, 10} = \sum_{t=1}^{10} \frac{1}{(1 + 0.06)^t} = \frac{1 - (1.06)^{-10}}{0.06} = \frac{1 - 0.558395}{0.06} \approx \mathbf{7.3601}$$
     <p><strong>2. 10-Year Discounted Operating Expenditure:</strong></p>
-    $$\text{Discounted OpEx} = ₹4,250 \times 7.3601 = \mathbf{₹31,280.43}$$
+    $$\text{Discounted OpEx} = ₹38,250 \times 7.3601 = \mathbf{₹2,81,523.34}$$
     <p><strong>3. Total 10-Year Lifecycle Cost:</strong></p>
-    $$\text{Total 10-Year Cost} = ₹85,000\text{ (CapEx)} + ₹31,280.43\text{ (Discounted OpEx)} = \mathbf{₹116,280.43}$$
+    $$\text{Total 10-Year Cost} = ₹7,65,000\text{ (CapEx)} + ₹2,81,523.34\text{ (Discounted OpEx)} = \mathbf{₹10,46,523.34}$$
     <p><strong>4. Total 10-Year Cumulative Net Benefit:</strong></p>
-    $$\text{Total } VWB_{10\text{yr}} = 8,266.3\text{ kL/year} \times 10\text{ years} = \mathbf{82,663\text{ kL}}$$
+    $$\text{Total } VWB_{10\text{yr}} = 24,743.9\text{ kL/year} \times 10\text{ years} = \mathbf{2,47,439\text{ kL}}$$
     <p><strong>5. Levelized Unit Cost per kL:</strong></p>
-    $$\text{Unit Cost} = \frac{₹116,280.43}{82,663\text{ kL}} \approx \mathbf{₹1.4067 / \text{kL}} \rightarrow \mathbf{₹1.41 / \text{kL}}$$
+    $$\text{Unit Cost} = \frac{₹10,46,523.34}{2,47,439\text{ kL}} \approx \mathbf{₹4.229 / \text{kL}} \rightarrow \mathbf{₹4.23 / \text{kL}}$$
     <p><strong>6. Google Target Criteria Compliance:</strong></p>
-    $$\mathbf{₹1.41 / \text{kL}} \ll \mathbf{₹50.00 / \text{kL (Target Maximum)}} \implies \mathbf{97.18\% \text{ below allowable ceiling!}}$$
+    $$\mathbf{₹4.23 / \text{kL}} \ll \mathbf{₹50.00 / \text{kL (Target Maximum)}} \implies \mathbf{91.54\% \text{ below allowable ceiling!}}$$
     <div class="callout-green" style="margin: 8px 0 0 0; padding: 8px 12px;">
-      <strong>Dashboard Verified Output:</strong> Displays <code>₹1.41 / kL</code> with green badge <span class="badge-passed">✓ TARGET PASSED</span>
+      <strong>Dashboard Verified Output:</strong> Displays <code>₹4.23 / kL</code> with green badge <span class="badge-passed">✓ TARGET PASSED</span>
     </div>
   </div>
 
@@ -777,59 +775,69 @@ html_content = r"""<!DOCTYPE html>
     </thead>
     <tbody>
       <tr>
-        <td><strong>St. Thomas College & Cathedral, Pala</strong></td>
-        <td>$5,800\text{ m}^2$</td>
-        <td>$3.2^\circ$</td>
-        <td>$11,481\text{ kL}$</td>
-        <td>$8,266\text{ kL/yr}$</td>
-        <td>$+1,653\text{ cm}$</td>
-        <td><strong>₹1.41 / kL</strong></td>
+        <td><strong>St. Thomas College &amp; Cathedral, Pala</strong></td>
+        <td>$30,535.3\text{ m}^2$ (73 bldgs)</td>
+        <td>$3.38^\circ$</td>
+        <td>$69,834\text{ kL}$</td>
+        <td>$24,744\text{ kL/yr}$</td>
+        <td>$+246.1\text{ cm}$</td>
+        <td><strong>₹4.23 / kL</strong></td>
         <td><span class="badge-passed">✓ TARGET PASSED</span></td>
       </tr>
       <tr>
-        <td><strong>Pala Municipal Complex & Terminal</strong></td>
-        <td>$7,200\text{ m}^2$</td>
-        <td>$2.1^\circ$</td>
-        <td>$14,252\text{ kL}$</td>
-        <td>$10,262\text{ kL/yr}$</td>
-        <td>$+2,052\text{ cm}$</td>
-        <td><strong>₹1.47 / kL</strong></td>
+        <td><strong>Pala Municipal Complex &amp; Terminal</strong></td>
+        <td>$16,624.0\text{ m}^2$ (37 bldgs)</td>
+        <td>$11.17^\circ$</td>
+        <td>$37,850\text{ kL}$</td>
+        <td>$32,420\text{ kL/yr}$</td>
+        <td>$+322.5\text{ cm}$</td>
+        <td><strong>₹1.79 / kL</strong></td>
         <td><span class="badge-passed">✓ TARGET PASSED</span></td>
       </tr>
       <tr>
-        <td><strong>Bharananganam Pilgrim Complex</strong></td>
-        <td>$4,100\text{ m}^2$</td>
-        <td>$4.8^\circ$</td>
-        <td>$8,116\text{ kL}$</td>
-        <td>$5,843\text{ kL/yr}$</td>
-        <td>$+1,169\text{ cm}$</td>
-        <td><strong>₹1.45 / kL</strong></td>
+        <td><strong>Bharananganam Pilgrim &amp; School Complex</strong></td>
+        <td>$9,012.5\text{ m}^2$ (18 bldgs)</td>
+        <td>$5.31^\circ$</td>
+        <td>$22,238\text{ kL}$</td>
+        <td>$19,047\text{ kL/yr}$</td>
+        <td>$+189.5\text{ cm}$</td>
+        <td><strong>₹1.83 / kL</strong></td>
         <td><span class="badge-passed">✓ TARGET PASSED</span></td>
       </tr>
       <tr>
-        <td><strong>Mutholy Panchayat Well Field</strong></td>
-        <td>$3,500\text{ m}^2$</td>
-        <td>$4.1^\circ$</td>
-        <td>$6,928\text{ kL}$</td>
-        <td>$4,988\text{ kL/yr}$</td>
-        <td>$+998\text{ cm}$</td>
-        <td><strong>₹1.48 / kL</strong></td>
+        <td><strong>Mutholy Panchayat Well Cluster</strong></td>
+        <td>$9,870.4\text{ m}^2$ (20 bldgs)</td>
+        <td>$4.81^\circ$</td>
+        <td>$21,711\text{ kL}$</td>
+        <td>$18,596\text{ kL/yr}$</td>
+        <td>$+185.0\text{ cm}$</td>
+        <td><strong>₹1.88 / kL</strong></td>
         <td><span class="badge-passed">✓ TARGET PASSED</span></td>
       </tr>
       <tr>
-        <td><strong>Kozhuvanal Agriculture Co-op Bank</strong></td>
-        <td>$9,400\text{ m}^2$</td>
-        <td>$1.9^\circ$</td>
-        <td>$18,607\text{ kL}$</td>
-        <td>$13,397\text{ kL/yr}$</td>
-        <td>$+2,679\text{ cm}$</td>
-        <td><strong>₹1.37 / kL</strong></td>
+        <td><strong>Kozhuvanal Co-op &amp; Ag. Catchment</strong></td>
+        <td>$3,287.6\text{ m}^2$ (9 bldgs)</td>
+        <td>$6.61^\circ$</td>
+        <td>$6,867\text{ kL}$</td>
+        <td>$5,820\text{ kL/yr}$</td>
+        <td>$+57.9\text{ cm}$</td>
+        <td><strong>₹2.00 / kL</strong></td>
+        <td><span class="badge-passed">✓ TARGET PASSED</span></td>
+      </tr>
+      <tr>
+        <td><strong>Erattupetta Municipal Market &amp; Hub</strong></td>
+        <td>$6,381.3\text{ m}^2$ (19 bldgs)</td>
+        <td>$5.40^\circ$</td>
+        <td>$18,057\text{ kL}$</td>
+        <td>$15,611\text{ kL/yr}$</td>
+        <td>$+155.3\text{ cm}$</td>
+        <td><strong>₹1.49 / kL</strong></td>
         <td><span class="badge-passed">✓ TARGET PASSED</span></td>
       </tr>
       <tr>
         <td><strong>Teekoy Upper Hill Slopes</strong></td>
-        <td>$2,200\text{ m}^2$</td>
-        <td><strong style="color: #c5221f;">24.8°</strong></td>
+        <td>$1,887.1\text{ m}^2$ (36 bldgs)</td>
+        <td><strong style="color: #c5221f;">37.97°</strong></td>
         <td>$0\text{ kL}$</td>
         <td>$0\text{ kL/yr}$</td>
         <td>$0.0\text{ cm}$</td>
@@ -840,22 +848,23 @@ html_content = r"""<!DOCTYPE html>
   </table>
 
   <!-- SECTION 11 -->
-  <h2 class="section-heading">11. Machine Learning Model Formulations & Validation Protocols</h2>
-  <p>MAZHA deploys two high-integrity XGBoost models trained with zero data leakage protocols:</p>
+  <h2 class="section-heading">11. Machine Learning Model Formulations &amp; Validation Protocols</h2>
+  <p>MAZHA deploys two high-integrity XGBoost models trained on 100% real-world datasets with zero spatial or temporal leakage protocols:</p>
 
   <h3 class="sub-heading">A. Spatial Model: Recharge Suitability Classifier (<code>site_selection_xgb.json</code>)</h3>
   <ul>
-    <li><strong>Leakage Prevention:</strong> Enforces <strong>Spatial Block Cross-Validation</strong> (the SE quadrant containing Teekoy & Erattupetta was completely held out during training).</li>
-    <li><strong>Out-of-Block Generalization Accuracy:</strong> <strong>99.44%</strong></li>
-    <li><strong>Dominant Feature Importances:</strong> `slope_deg` (54.2%), `groundwater_depth_m` (18.6%), `weathering_depth_m` (11.4%), `soil_permeability_mmh` (7.8%).</li>
+    <li><strong>Leakage Prevention:</strong> Enforces <strong>Spatial Block Cross-Validation</strong> ($570$ NW, NE, SW grid cells for training; $180$ SE quadrant cells completely held out during training).</li>
+    <li><strong>Out-of-Block Generalization Accuracy:</strong> <strong>92.78%</strong> (Macro F1: <strong>0.8592</strong>)</li>
+    <li><strong>Dominant Feature Importances:</strong> <code>lulc_Plantation</code> (31.56%), <code>slope_deg</code> (19.65%), <code>lulc_Highland_Forest</code> (16.04%), <code>lulc_Mixed_Agricultural</code> (12.64%), <code>drainage_density</code> (4.72%), <code>groundwater_depth_m</code> (3.70%).</li>
   </ul>
 
   <h3 class="sub-heading">B. Temporal Model: Groundwater Head Forecaster (<code>gw_prediction_xgb.json</code>)</h3>
   <ul>
-    <li><strong>Leakage Prevention:</strong> Enforces <strong>Strict Chronological Split with a 7-Week Purge Embargo</strong> (training window 2016–2021; testing on unseen future years 2022–2024).</li>
-    <li><strong>Root Mean Square Error:</strong> $$RMSE = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (y_i - \hat{y}_i)^2} = \mathbf{0.176\text{ m} \ (17.6\text{ cm})}$$</li>
-    <li><strong>Mean Absolute Error:</strong> $$MAE = \frac{1}{N} \sum_{i=1}^{N} |y_i - \hat{y}_i| = \mathbf{0.084\text{ m} \ (8.4\text{ cm})}$$</li>
-    <li><strong>Coefficient of Determination:</strong> $$R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2} = \mathbf{0.7512}$$</li>
+    <li><strong>Leakage Prevention:</strong> Enforces <strong>Strict Chronological Split with a 7-Week Purge Embargo</strong> on contiguous GoI NWDP 6-hourly DWLR weekly telemetry (training window May 2021–Dec 2024 [$n=176$ weeks]; unseen out-of-time testing Feb 2025–Nov 2026 [$n=90$ weeks]).</li>
+    <li><strong>Root Mean Square Error:</strong> $$RMSE = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (y_i - \hat{y}_i)^2} = \mathbf{0.457\text{ m} \ (45.7\text{ cm})}$$</li>
+    <li><strong>Mean Absolute Error:</strong> $$MAE = \frac{1}{N} \sum_{i=1}^{N} |y_i - \hat{y}_i| = \mathbf{0.323\text{ m} \ (32.3\text{ cm})}$$</li>
+    <li><strong>Coefficient of Determination:</strong> $$R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2} = \mathbf{0.8229}$$</li>
+    <li><strong>Secondary 25-Year KSGWD Monthly Benchmark ($n_{\text{test}}=81$ months, 2001–2026):</strong> $R^2 = \mathbf{0.6380}$, $RMSE = \mathbf{47.9\text{ cm}}$, $MAE = \mathbf{35.6\text{ cm}}$.</li>
   </ul>
 
   <div class="callout-green" style="margin-top: 24px;">
@@ -905,14 +914,11 @@ if os.path.exists(OUTPUT_PDF_ARTIFACT):
     print(f"PDF successfully created: {OUTPUT_PDF_ARTIFACT} ({pdf_size} bytes)")
     
     # Copy to project locations
-    subprocess.run(["cp", OUTPUT_PDF_ARTIFACT, OUTPUT_PDF_PROJECT])
-    subprocess.run(["cp", OUTPUT_PDF_ARTIFACT, OUTPUT_PDF_PUBLIC])
+    subprocess.run(["cp", OUTPUT_PDF_ARTIFACT, OUTPUT_PDF_PROJECT], check=True)
+    subprocess.run(["cp", OUTPUT_PDF_ARTIFACT, OUTPUT_PDF_PUBLIC], check=True)
     print(f"Copied to {OUTPUT_PDF_PROJECT} and {OUTPUT_PDF_PUBLIC}")
 
-    # Inspect page count and text extraction using pymupdf
-    doc = fitz.open(OUTPUT_PDF_ARTIFACT)
-    print(f"Total Pages in PDF: {len(doc)}")
-    for i, page in enumerate(doc):
-        print(f"  - Page {i+1}: {len(page.get_text())} characters")
+    info = subprocess.run(["pdfinfo", OUTPUT_PDF_ARTIFACT], capture_output=True, text=True)
+    print(info.stdout)
 else:
     print(f"Error: PDF was not created at {OUTPUT_PDF_ARTIFACT}")

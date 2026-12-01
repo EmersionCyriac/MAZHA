@@ -9,6 +9,7 @@ Incorporates:
 """
 
 import os
+import csv
 import json
 from typing import Dict, Any, Optional, List
 from fastapi import FastAPI, Request
@@ -80,16 +81,32 @@ def get_ml_metrics():
     if _ml_metrics_cache is None:
         gw_path = os.path.join(MODELS_DIR, "gw_features.json")
         site_path = os.path.join(MODELS_DIR, "site_features.json")
+        gw_details = json.load(open(gw_path, "r")) if os.path.exists(gw_path) else {}
+        site_details = json.load(open(site_path, "r")) if os.path.exists(site_path) else {}
+        sp_m = site_details.get("metrics", {})
+        gw_m = gw_details.get("metrics", {})
         metrics = {
-            "spatial_ai": {"accuracy_pct": 99.44, "leakage_protocol": "Spatial Block Cross-Validation (SE Quadrant held-out)"},
-            "temporal_ai": {"r2": 0.75, "rmse_cm": 17.6, "mae_cm": 8.4, "leakage_protocol": "Chronological Split with 7-week Purge Embargo"}
+            "spatial_ai": {
+                "accuracy_pct": sp_m.get("accuracy_pct", 0.0),
+                "macro_f1": sp_m.get("macro_f1", 0.0),
+                "n_train": sp_m.get("n_train", 0),
+                "n_test_se_block": sp_m.get("n_test_se_block", 0),
+                "leakage_protocol": sp_m.get("leakage_protocol", "Spatial Block Cross-Validation (SE Quadrant held-out)")
+            },
+            "temporal_ai": {
+                "r2": gw_m.get("r2", 0.0),
+                "rmse_cm": gw_m.get("rmse_cm", 0.0),
+                "mae_cm": gw_m.get("mae_cm", 0.0),
+                "n_train": gw_m.get("n_train", 0),
+                "embargo_weeks": gw_m.get("embargo_weeks", 7),
+                "n_test": gw_m.get("n_test", 0),
+                "test_window": gw_m.get("test_window", ""),
+                "leakage_protocol": gw_m.get("leakage_protocol", "Chronological Split with 7-week Purge Embargo"),
+                "monthly_25yr_benchmark": gw_m.get("monthly_25yr_benchmark", {})
+            },
+            "temporal_ai_details": gw_details,
+            "spatial_ai_details": site_details
         }
-        if os.path.exists(gw_path):
-            with open(gw_path, "r") as f:
-                metrics["temporal_ai_details"] = json.load(f)
-        if os.path.exists(site_path):
-            with open(site_path, "r") as f:
-                metrics["spatial_ai_details"] = json.load(f)
         _ml_metrics_cache = metrics
     return _ml_metrics_cache
 
@@ -107,15 +124,15 @@ class VwbaSimRequest(BaseModel):
     mazha_recharge_kl: float
     capex_inr: float
     annual_opex_inr: float
-    aquifer_area_sqm: float = 25000.0
+    aquifer_area_sqm: float = 502655.0
 
 
 class SiteEvalRequest(BaseModel):
     slope_deg: float
     weathering_depth_m: float
     soil_permeability_mmh: float
-    rainfall_mm: float = 2840.0
-    groundwater_depth_m: float = 7.5
+    rainfall_mm: float = 3281.0
+    groundwater_depth_m: float = 5.2
 
 
 class WaterBalanceRequest(BaseModel):
@@ -179,70 +196,84 @@ async def get_model_metrics():
 @app.get("/iot/network")
 async def get_iot_telemetry():
     """
-    Returns IoT network telemetry specified in PDF:
-    - Weather node (temp, humidity, wind, pyranometer, pressure)
-    - Soil-moisture probes at 10, 30, and 60 cm
-    - DWLR wells (recharge and discharge zones)
-    - Stream-gauge level sensors at sub-basin outlets
-    - Level sensors on tanks and check dams
+    Returns verified real-world NWDP CGWB/SGWD DWLR telemetry, CWC Kidangoor &
+    Kalathukadavu Meenachil stream gauge observations, ERA5-Land soil moisture,
+    and Open-Meteo/NASA POWER meteorology (loaded from meenachil_iot_network.json).
     """
-    weather = await hydro_engine.fetch_live_meenachil_weather()
-    stream = hydro_engine.compute_stream_discharge_rating_curve(river_stage_m=1.24)
-    check_dam = hydro_engine.compute_stage_storage(water_depth_m=1.65, structure_type="check_dam")
-    tank = hydro_engine.compute_stage_storage(water_depth_m=2.10, structure_type="tank")
+    iot_path = os.path.join(DATA_DIR, "meenachil_iot_network.json")
+    if os.path.exists(iot_path):
+        with open(iot_path, "r", encoding="utf-8") as f:
+            snapshot = json.load(f)
+    else:
+        snapshot = {"dwlr_wells": [], "soil_moisture_probes": {}, "stream_gauge": {}, "weather_node": {}}
 
-    return JSONResponse(content={
-        "weather_node": {
-            "temperature_c": weather.get("temp_c", 28.5),
-            "humidity_pct": weather.get("humidity_pct", 82),
-            "wind_speed_ms": weather.get("wind_speed_ms", 2.1),
-            "solar_radiation_mj_m2": weather.get("solar_radiation_mj_m2", 18.2),
-            "pressure_kpa": weather.get("pressure_kpa", 100.8),
-            "fao56_et0_mm_day": hydro_engine.compute_fao56_eto(
-                weather.get("temp_c", 28.5),
-                weather.get("humidity_pct", 82),
-                weather.get("wind_speed_ms", 2.1),
-                weather.get("solar_radiation_mj_m2", 18.2),
-                weather.get("pressure_kpa", 100.8)
-            )
-        },
-        "soil_moisture_probes": {
-            "probe_10cm_pct": 24.2,
-            "probe_30cm_pct": 28.6,
-            "probe_60cm_pct": 32.1,
-            "amc_condition": "AMC_II (Normal Infiltration Profile)"
-        },
-        "dwlr_wells": [
-            {"id": "DWLR-01", "name": "Pala Central (Urban Ridge)", "dtwl_m": 6.8, "status": "ACTIVE", "var": 0.18},
-            {"id": "DWLR-02", "name": "Bharananganam (Valley)", "dtwl_m": 4.2, "status": "ACTIVE", "var": 0.22},
-            {"id": "DWLR-03", "name": "Mutholy (Floodplain)", "dtwl_m": 1.7, "status": "MASKED (< 2m)", "var": 0.29},
-            {"id": "DWLR-04", "name": "Erattupetta (Foothill)", "dtwl_m": 8.5, "status": "ACTIVE", "var": 0.35},
-            {"id": "DWLR-05", "name": "Teekoy (Ghats Boundary)", "dtwl_m": 11.2, "status": "SLOPE EXCLUDED", "var": 0.48}
-        ],
-        "stream_gauge": {
-            "station": "Meenachil River Bridge (Pala)",
-            "sensor_type": "Radar Ultrasonic Level Gauge",
-            "current_stage_m": stream["river_stage_m"],
-            "rating_curve_discharge_m3_s": stream["discharge_m3_s"],
-            "rating_curve_discharge_mld": stream["discharge_mld"]
-        },
-        "storage_structures": {
-            "check_dam_pala_reach": check_dam,
-            "community_tank_bharananganam": tank
-        }
-    })
+    weather = await hydro_engine.fetch_live_meenachil_weather()
+    if weather.get("status") == "LIVE_SYNCED":
+        wn = snapshot.setdefault("weather_node", {})
+        wn["live_temp_c"] = weather.get("temp_c")
+        wn["live_humidity_pct"] = weather.get("humidity_pct")
+        wn["live_wind_speed_ms"] = weather.get("wind_speed_ms")
+        wn["live_solar_radiation_mj_m2"] = weather.get("solar_radiation_mj_m2")
+        wn["live_source"] = weather.get("source")
+        wn["fao56_et0_mm_day"] = hydro_engine.compute_fao56_eto(
+            weather.get("temp_c", wn.get("temperature_c", 27.0)),
+            weather.get("humidity_pct", wn.get("humidity_pct", 84)),
+            weather.get("wind_speed_ms", wn.get("wind_speed_ms", 2.0)),
+            weather.get("solar_radiation_mj_m2", wn.get("solar_radiation_mj_m2", 18.0)),
+            weather.get("pressure_kpa", 100.9),
+        )
+
+    return JSONResponse(content=snapshot)
+
+
+@app.get("/api/data/provenance")
+@app.get("/data/provenance")
+async def get_data_provenance():
+    """Returns SHA-256 checksums, raw dataset sources, and honest audit metadata."""
+    prov_path = os.path.join(DATA_DIR, "meenachil_real_provenance.json")
+    if os.path.exists(prov_path):
+        with open(prov_path, "r", encoding="utf-8") as f:
+            return JSONResponse(content=json.load(f))
+    return JSONResponse(status_code=404, content={"error": "Provenance manifest not generated yet."})
+
+
+@app.get("/api/groundwater/series")
+@app.get("/groundwater/series")
+async def get_groundwater_series(freq: str = "weekly"):
+    """Returns genuine observed DWLR weekly (2021-2026) or KSGWD monthly (2001-2026) groundwater series."""
+    fn = "meenachil_groundwater_monthly.csv" if freq == "monthly" else "meenachil_groundwater_weekly.csv"
+    fpath = os.path.join(DATA_DIR, fn)
+    if not os.path.exists(fpath):
+        return JSONResponse(status_code=404, content={"error": f"Series file {fn} not found."})
+    records = []
+    with open(fpath, "r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            clean_row = {}
+            for k, v in row.items():
+                if v == "" or str(v).lower() in ("nan", "none"):
+                    clean_row[k] = None
+                elif v in ("True", "False"):
+                    clean_row[k] = (v == "True")
+                else:
+                    try:
+                        num = float(v)
+                        clean_row[k] = int(num) if (v.isdigit() or (num.is_integer() and "." not in v)) else num
+                    except ValueError:
+                        clean_row[k] = v
+            records.append(clean_row)
+    return JSONResponse(content={"frequency": freq, "count": len(records), "records": records})
 
 
 @app.get("/api/nrt/basin_volumes")
 @app.get("/nrt/basin_volumes")
 async def get_basin_volumes(rainfall_mm: Optional[float] = None, et0_mm: Optional[float] = 3.6):
     """
-    Near-Real-Time recharge and storage volumes per sub-basin with NASA IMERG uncertainty range (+/- 18%).
+    Near-Real-Time recharge and storage volumes per sub-basin with +/-18% orographic rainfall band.
     """
     grid = get_spatial_grid()
     if rainfall_mm is None:
         weather = await hydro_engine.fetch_live_meenachil_weather()
-        rainfall_mm = max(15.0, weather.get("rain_daily_forecast_mm", 22.0))
+        rainfall_mm = max(15.0, weather.get("rain_daily_forecast_mm", 18.5))
 
     res = hydro_engine.compute_nrt_basin_aggregation(grid_cells=grid, base_rainfall_mm=rainfall_mm, et0_mm=et0_mm)
     return JSONResponse(content=res)
@@ -357,6 +388,10 @@ async def vercel_catch_all(request: Request, full_path: str):
         return await get_iot_telemetry()
     elif "metric" in token:
         return await get_model_metrics()
+    elif "provenance" in token:
+        return await get_data_provenance()
+    elif "groundwater" in token or "series" in token:
+        return await get_groundwater_series()
     elif "basin_volume" in token or "nrt" in token:
         return await get_basin_volumes()
     elif "optimize_recharge" in token:

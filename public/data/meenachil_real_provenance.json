@@ -1,0 +1,337 @@
+{
+  "generated_at_utc": "2026-12-01T05:28:38.615504+00:00",
+  "zero_synthetic_policy": true,
+  "honest_source_mapping": [
+    {
+      "layer": "Topography & 30m Horn Slope",
+      "claimed_in_earlier_docs": "Copernicus DEM / SRTM 30m",
+      "actual_verified_source": "Copernicus DEM GLO-30 COG (AWS Open Data, 30m native pixel resolution)",
+      "raw_file": "meenachil_copernicus_glo30.tif",
+      "stats": {
+        "elevation_min_m": 9.7,
+        "elevation_max_m": 861.2,
+        "slope_exceeded_20deg_cells": 59
+      },
+      "status": "EXACT_MATCH"
+    },
+    {
+      "layer": "Building Roof Footprints",
+      "claimed_in_earlier_docs": "Google Open Buildings V3",
+      "actual_verified_source": "Google Open Buildings V3 S2-Cell 3b1 (polygons_s2_level_4_gzip/3b1_buildings.csv.gz)",
+      "raw_file": "google_open_buildings_meenachil.csv",
+      "stats": {
+        "buildings_in_meenachil_bbox": 375846,
+        "buildings_in_750_grid_conf_ge_070": 117182,
+        "total_roof_area_sqm_in_grid": 12317030.8
+      },
+      "status": "EXACT_MATCH"
+    },
+    {
+      "layer": "Land Use / Land Cover (10m Sentinel-2)",
+      "claimed_in_earlier_docs": "Google Dynamic World (requires GEE OAuth login)",
+      "actual_verified_source": "ESA WorldCover 10m v200 (2021 Sentinel-2 Global Land Cover COG on AWS S3) fused with Google Open Buildings V3 density",
+      "raw_file": "meenachil_worldcover_10m.tif",
+      "stats": {
+        "resolution_m": 10,
+        "raster_shape": [
+          1920,
+          2640
+        ]
+      },
+      "status": "OPEN_SCIENTIFIC_REPLACEMENT"
+    },
+    {
+      "layer": "Precipitation & Meteorology",
+      "claimed_in_earlier_docs": "NASA GPM IMERG V07 (raw HDF5 requires Earthdata login)",
+      "actual_verified_source": "Kerala Surface Water Dept Daily Rain Gauges (ERATTUPETTA-RH, Kozha, Kottayam, Pampadi Veloor, F.C.S. Kanjirapally, Kulamavu) + ECMWF ERA5-Land & NASA POWER PRECTOTCORR",
+      "raw_file": "kl_rain_daily_1991_2020.csv, kl_rain_daily_21_25.csv, era5_meenachil_*.json, nasa_power_meenachil_*.json",
+      "stats": {
+        "gauges_used": [
+          "ERATTUPETTA-RH",
+          "F.C.S. Kanjirapally",
+          "Kottayam",
+          "Kozha",
+          "Pampadi Veloor"
+        ],
+        "erattupetta_mean_annual_mm": 3843.3,
+        "grid_rain_range_mm": [
+          2897.4,
+          3842.5
+        ]
+      },
+      "status": "OPEN_GAUGE_AND_REANALYSIS_REPLACEMENT"
+    },
+    {
+      "layer": "Groundwater Levels & Telemetry (DTWL)",
+      "claimed_in_earlier_docs": "Kerala SGWD DWLR Network / CGWB",
+      "actual_verified_source": "Official GoI NWDP Kerala SGWD + CGWB 6-Hourly DWLR Telemetry (2021-2026) & Monthly/Quarterly Observation Wells (2000-2026)",
+      "raw_file": "kl_man_monthly_2000_2030.csv, cgwb_manual_q_*.csv, sgwd_tel_*.csv, cgwb_tel_*.csv",
+      "stats": {
+        "ksgwd_shallow_wells": 27,
+        "cgwb_quarterly_wells": 70,
+        "dwlr_observed_weeks": 281,
+        "dwlr_date_range": [
+          "2021-05-02",
+          "2026-11-22"
+        ],
+        "monthly_25yr_months": 300
+      },
+      "status": "EXACT_MATCH"
+    },
+    {
+      "layer": "Subsurface Weathering & Soil Permeability",
+      "claimed_in_earlier_docs": "TGWD Borehole Logs / Kerala Agri Soil Survey",
+      "actual_verified_source": "KSGWD Measured Dug-Well & Shallow Piezometer Depths (3.51-12.25 m) + ISRIC SoilGrids v2.0 250m WCS (Saxton & Rawls 2006 Ksat)",
+      "raw_file": "kl_man_monthly_2000_2030.csv, meenachil_soil_*.tif",
+      "stats": {
+        "kriged_saprolite_range_m": [
+          5.69,
+          11.52
+        ],
+        "saxton_rawls_ks_range_mmh": [
+          2.81,
+          6.54
+        ]
+      },
+      "status": "VERIFIED_KERALA_REPLACEMENT"
+    },
+    {
+      "layer": "Drainage Network & River Discharge",
+      "claimed_in_earlier_docs": "Meenachil HydroSHEDS & Stream Gauge",
+      "actual_verified_source": "HydroSHEDS HydroRIVERS v10 Asia (230 Meenachil stream reaches) + CWC Kidangoor & Kalathukadavu Meenachil Daily Stage/Velocity/Discharge (2001-2026)",
+      "raw_file": "meenachil_hydrorivers.geojson, cwc_river_vel_q_21_25.csv, cwc_river_vel_q_26_30.csv",
+      "stats": {
+        "hydrorivers_segments": 230,
+        "cwc_kidangoor_latest_date": "2026-11-26"
+      },
+      "status": "EXACT_MATCH"
+    }
+  ],
+  "raw_files_sha256": [
+    {
+      "filename": "HydroRIVERS_v10_as_shp.zip",
+      "size_bytes": 90510995,
+      "sha256": "29780b0a75f90024f22e7e2029e5e3045f7325cda0528db65c5cc4c864b98525"
+    },
+    {
+      "filename": "cgwb_manual_q_1991_2020.csv",
+      "size_bytes": 11400804,
+      "sha256": "81990bebe85aa858c8d709839e0c20ab258d7019757af03920bf350599404753"
+    },
+    {
+      "filename": "cgwb_manual_q_21_25.csv",
+      "size_bytes": 1739999,
+      "sha256": "7bdf1aabff9406c647993e14b97f25af5372db761736e806e0c0f6efe7ba04a5"
+    },
+    {
+      "filename": "cgwb_tel_2021_2025.csv",
+      "size_bytes": 68338375,
+      "sha256": "d36d324787191380dd9616bcb19876417b4b89dc33d1d5e556f938c8cea9565f"
+    },
+    {
+      "filename": "cgwb_tel_2026_2030.csv",
+      "size_bytes": 16068725,
+      "sha256": "9679933bbe305f6b4dc500c9962fbcc41d646e9a62e6a23511ababe865fbff47"
+    },
+    {
+      "filename": "cwc_river_vel_q_21_25.csv",
+      "size_bytes": 12206961,
+      "sha256": "b3509eeddb5d5fee06c4de151fcdb1f1eb708debccbdc95601719307c4328171"
+    },
+    {
+      "filename": "cwc_river_vel_q_26_30.csv",
+      "size_bytes": 1949503,
+      "sha256": "2fa1f5f8e9d6d31e19070eab75dfa90ed5ac9229c5016ecb6875408300024b33"
+    },
+    {
+      "filename": "era5_meenachil_2001_2015.json",
+      "size_bytes": 155294,
+      "sha256": "bff4dab6f2c65ca7a1274ccbe6991e067eac3779100f5e884848d34c1d510c6f"
+    },
+    {
+      "filename": "era5_meenachil_2016_2024.json",
+      "size_bytes": 3013672,
+      "sha256": "78be24e9392b434f0709db3981fae6ba99f3e1469dd1cf628f63707cffa05598"
+    },
+    {
+      "filename": "era5_meenachil_2025_2026.json",
+      "size_bytes": 636552,
+      "sha256": "be5642cd59be73e8ab83979a0c8b9f11db9e975617370ab3f5077ccc731526d0"
+    },
+    {
+      "filename": "google_open_buildings_meenachil.csv",
+      "size_bytes": 97045074,
+      "sha256": "a29b93e30ff093b9025a343c08fbda4df35020b8926e16a979cf65f53c7b485d"
+    },
+    {
+      "filename": "kl_man_monthly_2000_2030.csv",
+      "size_bytes": 55653070,
+      "sha256": "51304d01dbddb51f5bab4fb4dbed697f19f0736d088db5cd3a7e9418637e33b3"
+    },
+    {
+      "filename": "kl_rain_daily_1991_2020.csv",
+      "size_bytes": 24200224,
+      "sha256": "06b78e5fe2b6a76d808ce0f44009e42633b7d60eb6269219a2f2cd91e81bf0b9"
+    },
+    {
+      "filename": "kl_rain_daily_21_25.csv",
+      "size_bytes": 8224040,
+      "sha256": "82acd3d2fb77bc018fac2e58cf036357178e8a9938e48429c9dc57dab1d7c2ad"
+    },
+    {
+      "filename": "kl_rain_daily_26_30.csv",
+      "size_bytes": 27942,
+      "sha256": "3a708b1d7b9a26feacdf8c4d42d66ef3c9b86e3d315c6d89e5b71b8e39d04d83"
+    },
+    {
+      "filename": "kl_river_discharge_01_25.csv",
+      "size_bytes": 765060,
+      "sha256": "a55a6285af50a0b48123b129900032ee4d28829d013c67887ec4e60ee0ca435c"
+    },
+    {
+      "filename": "kl_river_discharge_26_30.csv",
+      "size_bytes": 237,
+      "sha256": "6b5916e7aa883d3bf887c0cdc7de9939da1e7685077c31d7784ec0c3b501d1d7"
+    },
+    {
+      "filename": "meenachil_copernicus_glo30.tif",
+      "size_bytes": 2522411,
+      "sha256": "c67e48fe8a2ac555a5ec1750bb6580d1e2d9e6670eb254508ddf688360df2f54"
+    },
+    {
+      "filename": "meenachil_hydrorivers.geojson",
+      "size_bytes": 124717,
+      "sha256": "c44982bed0c080fd08ef58c441fd77f3c63ed60d3c7342ece9402b2e67eb780d"
+    },
+    {
+      "filename": "meenachil_soil_bdod_0-5cm_mean.tif",
+      "size_bytes": 5828,
+      "sha256": "7d659df6222b464dd2eaabaa8cba06ab430b9153d8d2eafc926fef426155755d"
+    },
+    {
+      "filename": "meenachil_soil_cfvo_0-5cm_mean.tif",
+      "size_bytes": 10464,
+      "sha256": "19ff938d1139ba6b86fe920b5aaec1dae88cdf78f0e7f7c3ab84ff52d08a3512"
+    },
+    {
+      "filename": "meenachil_soil_clay.tif",
+      "size_bytes": 9284,
+      "sha256": "14acf79475ff375f5f852227d2c59ae7b69b95cd3ee37b9b8be3de39e633044b"
+    },
+    {
+      "filename": "meenachil_soil_clay_30-60cm_mean.tif",
+      "size_bytes": 9705,
+      "sha256": "e4e6e3a360c9ada0698eea174a6b3500557a7bfdad685944dfa329d56daa84df"
+    },
+    {
+      "filename": "meenachil_soil_sand_0-5cm_mean.tif",
+      "size_bytes": 9236,
+      "sha256": "048af6ee3ab8408b464c938ef1715fa3931b1f612bfc08fbf4169054413cbb02"
+    },
+    {
+      "filename": "meenachil_soil_sand_30-60cm_mean.tif",
+      "size_bytes": 9205,
+      "sha256": "fc5ee35b1b7805e921e47651502f6cfdd9b321ee5a8fbf383524f35d2323c9d5"
+    },
+    {
+      "filename": "meenachil_soil_silt_0-5cm_mean.tif",
+      "size_bytes": 9242,
+      "sha256": "7db74bd43cf3c52ba4aa3be182eb6c59561379006fde00da22668f072302b249"
+    },
+    {
+      "filename": "meenachil_worldcover_10m.tif",
+      "size_bytes": 180944,
+      "sha256": "b98ea1d8e509fcca729cbd131eb283739233a8cf592915b2d3fd53e3f0e345dc"
+    },
+    {
+      "filename": "ms_buildings_123321102.parquet",
+      "size_bytes": 8266880,
+      "sha256": "83bf08f742171556c692b191b7af90d98d7a29f422baf142caf75ecc52334ac2"
+    },
+    {
+      "filename": "ms_buildings_123321103.parquet",
+      "size_bytes": 2752868,
+      "sha256": "529bc24642aec8c909b351e14e50fda3ac85be7c428f8f9eb34955895b7e72f8"
+    },
+    {
+      "filename": "ms_buildings_123321120.parquet",
+      "size_bytes": 18817748,
+      "sha256": "1c2b73084a5e2ea564978e118a4b2224c32ed96a2cca60502ac66b17bbe5c5a5"
+    },
+    {
+      "filename": "ms_buildings_123321121.parquet",
+      "size_bytes": 1660101,
+      "sha256": "ac5b829cc160117c0aeed3e582e8f0127cee98a968199f42718d1babfdc64048"
+    },
+    {
+      "filename": "ms_buildings_meenachil.geojson",
+      "size_bytes": 621540,
+      "sha256": "a20041a21f99c4d9bbd0d6296f05f972751ff9121f43d39e0d8c3ecfac44cbb0"
+    },
+    {
+      "filename": "ms_buildings_wkb.csv",
+      "size_bytes": 4467475,
+      "sha256": "6d14c69dc7b99cdf01f5e7c5425b8a99f21c444b68adf42d90728116871b864e"
+    },
+    {
+      "filename": "nasa_power_meenachil_2001_2015.json",
+      "size_bytes": 452529,
+      "sha256": "588b1bcadf2fcc60784311c4fe1f5c30731eb2abba19865b939a78305a613283"
+    },
+    {
+      "filename": "nasa_power_meenachil_2016_2024.json",
+      "size_bytes": 327784,
+      "sha256": "839defeda4e0c5ceacc32f239465435590f02b6b8da306f77be565e7e1b77dfc"
+    },
+    {
+      "filename": "nasa_power_meenachil_2025_2026.json",
+      "size_bytes": 58148,
+      "sha256": "025bbb65b2259dacd44fd7fee736232a5d4738c31f664a9c2542204869cc2624"
+    },
+    {
+      "filename": "rwl_manual_031_21_25.csv",
+      "size_bytes": 3058411,
+      "sha256": "8b71aae37c539b6124f45b4120e730e03a19ad8d51c0ceb1164abcff6dc9d783"
+    },
+    {
+      "filename": "rwl_manual_031_26_30.csv",
+      "size_bytes": 201132,
+      "sha256": "4ec0d314e545a520435eb99b8427a2b1e4348c76bb248f772246883f202d2eb5"
+    },
+    {
+      "filename": "rwl_tel_031_21_25.csv",
+      "size_bytes": 21890691,
+      "sha256": "1acd381b066b6f2e6d078168db00c2d04effbb28f9313de7b7ab3d0a88f7f51e"
+    },
+    {
+      "filename": "rwl_tel_031_26_30.csv",
+      "size_bytes": 291,
+      "sha256": "646b0b14b3b54841d6145f51b1600a05300c70bbf1c725aa675f98a71c3b400a"
+    },
+    {
+      "filename": "rwl_tel_999_21_25.csv",
+      "size_bytes": 32550912,
+      "sha256": "627cdc0716c533c041121ae889f504f6cf766efe0c862ce555d7fe3fb611073d"
+    },
+    {
+      "filename": "sgwd_manual_q_21_25.csv",
+      "size_bytes": 217609,
+      "sha256": "dca29dc0b9949ab116d14abd80515a2d96b226b45d7eafe506b540b55d35cee8"
+    },
+    {
+      "filename": "sgwd_tel_1991_2020.csv",
+      "size_bytes": 4771064,
+      "sha256": "c9f9710e50aa5897db9cd3c340567b74f4712a447a96d10d052224fd79cacb24"
+    },
+    {
+      "filename": "sgwd_tel_2021_2025.csv",
+      "size_bytes": 110092606,
+      "sha256": "970435a545a45aeefd8350c31a012c1ad847472f80413f2e782338b9946f423d"
+    },
+    {
+      "filename": "sgwd_tel_2026_2030.csv",
+      "size_bytes": 26026866,
+      "sha256": "ca560a88b25117bd9d48ea9348bb4f882f10e0d655041606dfeed260fbce2421"
+    }
+  ]
+}

@@ -79,7 +79,7 @@
             <span class="en-text">Layers</span>
             <span class="ml-text">ലെയർ</span>
           </span>
-          <button class="layer-pill active" id="btnRsiLayer" onclick="toggleRsiLayer()" title="Recharge Suitability Index">
+          <button class="layer-pill active" id="btnRsiLayer" onclick="toggleRsiLayer()" title="Recharge Suitability Index (Green: High ≥62, Amber: Moderate 48–61.9, Slate: Low <48)">
             <span class="p-dot green"></span>
             <span class="en-text">RSI</span>
             <span class="ml-text">അനുയോജ്യത</span>
@@ -144,8 +144,8 @@
           <div class="hud-content">
             <div class="hud-number" id="dispLiveRain">0 mm</div>
             <div class="hud-label">
-              <span class="en-text">Rainfall (NASA)</span>
-              <span class="ml-text">മഴ (NASA GPM)</span>
+              <span class="en-text">Live Rain (Open-Meteo)</span>
+              <span class="ml-text">തത്സമയ മഴ (Open-Meteo)</span>
             </div>
           </div>
         </div>
@@ -181,7 +181,7 @@
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3M12 2v3m0 14v3"/></svg>
           </div>
           <div class="hud-content">
-            <div class="hud-number" id="dispMeanDtwl">8.4 m</div>
+            <div class="hud-number" id="dispMeanDtwl">5.2 m</div>
             <div class="hud-label">
               <span class="en-text">Mean DTWL (Safe)</span>
               <span class="ml-text">ഭൂഗർഭജലനിരപ്പ്</span>
@@ -212,7 +212,7 @@
                 <span class="ml-text">മേൽക്കൂര വിസ്തീർണ്ണവും ജല സംഭരണ തോതും</span>
               </h3>
               <p class="tray-card-sub">
-                <span class="en-text">Site Parameters & Hydraulic Controls (NASA GPM & Google Buildings)</span>
+                <span class="en-text">Site Parameters &amp; Hydraulic Controls (Kerala SW Gauges &amp; Google Open Buildings V3)</span>
                 <span class="ml-text">കെട്ടിട ഘടകങ്ങളും ജല നിയന്ത്രണ മാനദണ്ഡങ്ങളും</span>
               </p>
             </div>
@@ -229,23 +229,23 @@
             <div class="sim-slider-row">
               <div class="slider-meta">
                 <span class="slider-name">
-                  <span class="en-text">Annual Rainfall Depth (P) [IMERG / Open-Meteo]</span>
-                  <span class="ml-text">വാർഷിക മഴയുടെ അളവ് (P) [NASA GPM]</span>
+                  <span class="en-text">Annual Rainfall Depth (P) [Kerala SW Gauges / ERA5]</span>
+                  <span class="ml-text">വാർഷിക മഴയുടെ അളവ് (P) [കേരള SW / ERA5]</span>
                 </span>
-                <span class="slider-stat" id="valRain">2840 mm</span>
+                <span class="slider-stat" id="valRain">3281 mm</span>
               </div>
-              <input type="range" id="inputRain" min="1200" max="4200" step="20" value="2840" oninput="runLiveSimulation()">
+              <input type="range" id="inputRain" min="1500" max="4500" step="1" value="3281" oninput="runLiveSimulation()">
             </div>
 
             <div class="sim-slider-row">
               <div class="slider-meta">
                 <span class="slider-name">
-                  <span class="en-text">Catchment Area (A) [Google Open Buildings]</span>
-                  <span class="ml-text">മേൽക്കൂര വിസ്തീർണ്ണം (A) [Google Buildings]</span>
+                  <span class="en-text">Catchment Area (A) [Google Open Buildings V3]</span>
+                  <span class="ml-text">മേൽക്കൂര വിസ്തീർണ്ണം (A) [Google Open Buildings V3]</span>
                 </span>
-                <span class="slider-stat" id="valRoof">5800 m²</span>
+                <span class="slider-stat" id="valRoof">30,535 m²</span>
               </div>
-              <input type="range" id="inputRoof" min="500" max="15000" step="100" value="5800" oninput="runLiveSimulation()">
+              <input type="range" id="inputRoof" min="500" max="40000" step="1" value="30535" oninput="runLiveSimulation()">
             </div>
 
             <div class="sim-meta-row">
@@ -265,7 +265,7 @@
                   <span class="en-text">Structure CapEx (₹):</span>
                   <span class="ml-text">നിർമ്മാണ ചെലവ്:</span>
                 </span>
-                <input type="number" id="inputCapex" class="compact-input" value="85000" step="5000" onchange="runLiveSimulation()">
+                <input type="number" id="inputCapex" class="compact-input" value="765000" step="5000" onchange="runLiveSimulation()">
               </div>
               <div class="guard-pill safe" id="guardSlope">
                 <span class="en-text">✓ Terrain Slope: Safe (&le; 20°)</span>
@@ -306,15 +306,15 @@
                   <span class="en-text">Harvestable Volume (Vh)</span>
                   <span class="ml-text">സംഭരണ ശേഷി (Vh)</span>
                 </span>
-                <strong class="g-val text-dark" id="dispVh">11,481 kL</strong>
-                <span class="g-sub" id="dispVhLitres">1.15 Cr Litres / yr</span>
+                <strong class="g-val text-dark" id="dispVh">69,844 kL</strong>
+                <span class="g-sub" id="dispVhLitres">6.98 Cr Litres / yr</span>
               </div>
               <div class="gauge-card-box">
                 <span class="g-lbl">
                   <span class="en-text">Net Benefit Credit (VWB)</span>
                   <span class="ml-text">അറ്റ ജല നേട്ടം (VWB)</span>
                 </span>
-                <strong class="g-val text-cyan" id="dispVwb">8,266 kL / yr</strong>
+                <strong class="g-val text-cyan" id="dispVwb">24,744 kL / yr</strong>
                 <span class="g-sub">Vwb = V_mazha - V_base</span>
               </div>
               <div class="gauge-card-box">
@@ -322,8 +322,8 @@
                   <span class="en-text">Water Table Rise (Δh)</span>
                   <span class="ml-text">ജലനിരപ്പ് ഉയർച്ച (Δh)</span>
                 </span>
-                <strong class="g-val text-green" id="dispDh">+88.0 cm</strong>
-                <span class="g-sub">WTF: Vr / (Sy × A)</span>
+                <strong class="g-val text-green" id="dispDh">+246 cm</strong>
+                <span class="g-sub">WTF: Vr / (Sy × A_zone)</span>
               </div>
             </div>
 
@@ -337,7 +337,7 @@
                   </span>
                   <div class="target-price-row">
                     <span class="t-currency">₹</span>
-                    <strong class="t-val" id="dispCostKl">1.41</strong>
+                    <strong class="t-val" id="dispCostKl">4.23</strong>
                     <span class="t-unit">/ kL</span>
                     <span class="t-cap">
                       <span class="en-text">(Target Limit: Strictly Under ₹50 / kL)</span>

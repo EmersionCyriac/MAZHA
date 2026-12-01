@@ -10,3 +10,5 @@ __pycache__/
 .git/
 .github/
 *.log
+data/raw/
+public/docs/*.html

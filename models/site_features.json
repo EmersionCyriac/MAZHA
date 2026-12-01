@@ -7,20 +7,27 @@
     "groundwater_depth_m",
     "drainage_density",
     "dist_to_river_km",
+    "lulc_Highland Forest / Steep Canopy",
     "lulc_Mixed Agricultural / Homestead",
-    "lulc_Plantation (Rubber/Cardamom)",
-    "lulc_Shrub / Forest Canopy"
+    "lulc_Plantation (Rubber / Cash Crops)"
   ],
   "feature_importances": {
-    "rainfall_intensity_mm": 0.0236,
-    "soil_permeability_mmh": 0.1994,
-    "slope_deg": 0.3031,
-    "weathering_depth_m": 0.4392,
-    "groundwater_depth_m": 0.0071,
-    "drainage_density": 0.0,
-    "dist_to_river_km": 0.0072,
-    "lulc_Mixed Agricultural / Homestead": 0.0,
-    "lulc_Plantation (Rubber/Cardamom)": 0.0133,
-    "lulc_Shrub / Forest Canopy": 0.0071
+    "rainfall_intensity_mm": 0.0288,
+    "soil_permeability_mmh": 0.0318,
+    "slope_deg": 0.1965,
+    "weathering_depth_m": 0.0286,
+    "groundwater_depth_m": 0.037,
+    "drainage_density": 0.0472,
+    "dist_to_river_km": 0.0275,
+    "lulc_Highland Forest / Steep Canopy": 0.1604,
+    "lulc_Mixed Agricultural / Homestead": 0.1264,
+    "lulc_Plantation (Rubber / Cash Crops)": 0.3156
+  },
+  "metrics": {
+    "accuracy_pct": 92.78,
+    "macro_f1": 0.8592,
+    "n_train": 570,
+    "n_test_se_block": 180,
+    "leakage_protocol": "Spatial Block Cross-Validation (SE Quadrant held-out)"
   }
 }
