@@ -423,7 +423,9 @@ async function loadSpatialGrid() {
     }
     if (res.ok) {
       const json = await res.json();
-      if (json && Array.isArray(json.grid) && json.grid.length > 0) {
+      if (Array.isArray(json) && json.length > 0) {
+        spatialGridData = json;
+      } else if (json && Array.isArray(json.grid) && json.grid.length > 0) {
         spatialGridData = json.grid;
       }
     }
