@@ -391,7 +391,10 @@ async def vercel_catch_all(request: Request, full_path: str):
     elif "provenance" in token:
         return await get_data_provenance()
     elif "groundwater" in token or "series" in token:
-        return await get_groundwater_series()
+        freq_param = (request.query_params.get("freq") or "").lower()
+        if not freq_param:
+            freq_param = "monthly" if "monthly" in token else "weekly"
+        return await get_groundwater_series(freq=freq_param)
     elif "basin_volume" in token or "nrt" in token:
         return await get_basin_volumes()
     elif "optimize_recharge" in token:
