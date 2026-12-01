@@ -267,84 +267,23 @@ html_content = r"""<!DOCTYPE html>
     </tbody>
   </table>
 
-  <h2 class="section-heading">4. Complete Well &amp; Telemetry Network Across the 25 &times; 30 Focus Map</h2>
-  <p>In the real GoI NWDP network, automated <strong>6-hourly DWLR</strong> piezometers ring the Meenachil perimeter (<strong>6 CGWB</strong> + <strong>4 KSGWD</strong> active in Nov 2026), while inside the central Pala&ndash;Mutholy&ndash;Bharananganam corridor, groundwater levels are measured by <strong>6 active KSGWD monthly observation/piezometer wells</strong> (through April 2026) and <strong>24 CGWB quarterly monitoring wells</strong>, alongside <strong>2 active CWC river gauges</strong> and <strong>2 Kerala SW historic/rain gauges</strong>. Three faulty KSGWD telemetry nodes (<code>KL052 Poonjar Vadakkekara</code>, <code>KL055 Veliyanoor</code>, <code>KL056 Moongakuzhy</code>) emitting stuck/sentinel values (<code>26.6&ndash;32.7 / -99.9</code>) are excluded by automated QC.</p>
+  <h2 class="section-heading">4. How Our Real Datasets &amp; Sensors Work Together</h2>
+  <p>Rather than relying on a single agency or login-restricted API, MAZHA fuses <strong>7 verified open &amp; government datasets</strong> across the 25 &times; 30 focus grid:</p>
+  <ul>
+    <li><strong>Satellite Topography &amp; Building Catchments:</strong> <strong>Copernicus DEM GLO-30 (30 m)</strong> supplies terrain slope masks, while <strong>Google Open Buildings V3</strong> supplies exact roof polygon footprints (375,846 in Meenachil bbox; 117,182 inside the 750-cell grid).</li>
+    <li><strong>Land Cover, Soil &amp; Hydrology:</strong> <strong>ESA WorldCover 10m v200</strong> (open replacement for Earth Engine Dynamic World) + <strong>ISRIC SoilGrids 250m</strong> (Saxton-Rawls permeability) + <strong>HydroSHEDS HydroRIVERS v10</strong> (230 stream reaches).</li>
+    <li><strong>Precipitation &amp; Meteorology (NASA POWER vs. GPM IMERG):</strong> <strong>NASA POWER</strong> (9,460 daily rows 2001&ndash;2026), <strong>ECMWF ERA5-Land</strong>, official <strong>Kerala SW Daily Rain Gauges</strong> (<code>ERATTUPETTA-RH</code>, Kanjirapally, Kozha, Pampadi Veloor, Kottayam), and live <strong>Open-Meteo</strong>. Open NASA POWER + ERA5 + SW rain gauges replaced raw NASA GPM IMERG HDF5 because Earthdata GPM requires personal login credentials.</li>
+    <li><strong>CGWB &amp; KSGWD Groundwater Wells:</strong> Central <strong>CGWB</strong> (6 active Nov 2026 6-hourly DWLRs + 70 quarterly wells, including 24 inside the grid) and state <strong>KSGWD / SGWD</strong> (4 healthy Nov 2026 6-hourly DWLRs + 27 monthly/piezometer wells, including 6 active inside Pala, Cherpunkal, Payyanikulam, Ezhacherry, Neeloor &amp; Poonjar). Automated DWLRs ring the perimeter (<code>Kidangoor_1</code> &amp; <code>Pampady_1</code> inside; <code>Kuravilangad_1</code>, <code>Poonjar_1</code>, <code>Ettumannur_1</code>, <code>Karimkunnam2_1</code>, <code>Kudiyathoor</code>, <code>BW 120</code>, <code>KL047</code>, <code>KL062</code> on the rim), while 3 faulty SGWD stations (<code>KL052</code>, <code>KL055</code>, <code>KL056</code>) are excluded by QC. All 87 deduplicated unconfined wells feed UTM 43N Ordinary Kriging (CGWB <code>Punjar</code> at 0.07 m drives the single 1.98 m cyan waterlogged cell).</li>
+    <li><strong>CWC &amp; Kerala SW River Flow:</strong> <strong>CWC</strong> daily gauges at <code>KIDANGOOR</code> (14.38 m&sup3;/s, 2026-11-26) and <code>KALATHUKADAVU</code> (2.60 m&sup3;/s, 2026-10-31), plus historical <code>PALA</code> hourly river telemetry (2021&ndash;2022).</li>
+  </ul>
 
-  <table class="doc-table compact">
-    <thead>
-      <tr>
-        <th style="width: 24%;">6-Hr DWLR (Nov 2026)</th>
-        <th style="width: 18%;">Agency</th>
-        <th style="width: 20%;">Coordinates</th>
-        <th style="width: 12%;">DTWL (bgl)</th>
-        <th style="width: 14%;">Timestamp</th>
-        <th style="width: 12%;">Zone / Mask</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Kidangoor_1</strong></td><td>CGWB</td><td>9.6694, 76.6111</td><td>3.19 m</td><td>2026-11-30</td><td>Inside Grid &bull; ACTIVE</td></tr>
-      <tr><td><strong>Pampady_1</strong></td><td>CGWB</td><td>9.6736, 76.7958</td><td>3.91 m</td><td>2026-11-30</td><td>Inside Grid &bull; ACTIVE</td></tr>
-      <tr><td><strong>Kuravilangad_1</strong></td><td>CGWB</td><td>9.7583, 76.5750</td><td>4.05 m</td><td>2026-11-30</td><td>Perimeter &bull; ACTIVE</td></tr>
-      <tr><td><strong>Poonjar_1</strong></td><td>CGWB</td><td>9.6738, 76.8254</td><td>5.64 m</td><td>2026-11-30</td><td>Perimeter &bull; ACTIVE</td></tr>
-      <tr><td><strong>Ettumannur_1</strong></td><td>CGWB</td><td>9.66884, 76.55646</td><td>6.05 m</td><td>2026-11-30</td><td>Perimeter &bull; ACTIVE</td></tr>
-      <tr><td><strong>Karimkunnam2_1</strong></td><td>CGWB</td><td>9.8494, 76.6872</td><td><strong>1.18 m</strong></td><td>2026-11-30</td><td>Perimeter &bull; <strong>MASKED (&lt;2m)</strong></td></tr>
-      <tr><td><strong>Kudiyathoor</strong></td><td>KSGWD (SGWD)</td><td>9.81861, 76.81556</td><td>4.36 m</td><td>2026-11-30</td><td>Perimeter &bull; ACTIVE</td></tr>
-      <tr><td><strong>BW 120</strong></td><td>KSGWD (SGWD)</td><td>9.8500, 76.56667</td><td>4.80 m</td><td>2026-11-25</td><td>Perimeter &bull; ACTIVE</td></tr>
-      <tr><td><strong>KL047 Vijayapuram</strong></td><td>KSGWD (SGWD)</td><td>9.58611, 76.5580</td><td>6.44 m</td><td>2026-11-23</td><td>Perimeter &bull; ACTIVE</td></tr>
-      <tr><td><strong>KL062 Velliyamattom</strong></td><td>KSGWD (SGWD)</td><td>9.84611, 76.83056</td><td>2.77 m</td><td>2026-11-23</td><td>Perimeter &bull; ACTIVE</td></tr>
-    </tbody>
-  </table>
-
-  <table class="doc-table compact">
-    <thead>
-      <tr>
-        <th style="width: 24%;">Inside-Grid KSGWD / CWC Station</th>
-        <th style="width: 24%;">Agency &amp; Sensor Type</th>
-        <th style="width: 20%;">Coordinates</th>
-        <th style="width: 16%;">Latest Reading</th>
-        <th style="width: 16%;">Date / Cadence</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>KLKTMSPZ07</strong> (Pala MG HSS)</td><td>KSGWD Shallow Piezometer (7.3 m)</td><td>9.71409, 76.68280</td><td>5.48 m bgl</td><td>2026-04-04 (59 obs)</td></tr>
-      <tr><td><strong>KLKTMPZBW09</strong> (Cherpunkal)</td><td>KSGWD Bore Well (45.0 m)</td><td>9.68564, 76.64253</td><td>4.86 m bgl</td><td>2026-04-04 (277 obs)</td></tr>
-      <tr><td><strong>KLKTMPZBW13</strong> (Payyanikulam)</td><td>KSGWD Bore Well (45.0 m)</td><td>9.68157, 76.74162</td><td>2.92 m bgl</td><td>2026-04-04 (273 obs)</td></tr>
-      <tr><td><strong>KLKTMPZBW21</strong> (Ezhacherry)</td><td>KSGWD Bore Well (30.0 m)</td><td>9.76983, 76.68573</td><td>4.74 m bgl</td><td>2026-04-04 (272 obs)</td></tr>
-      <tr><td><strong>KLKTMOW10</strong> (Neeloor)</td><td>KSGWD Dug Well (8.7 m)</td><td>9.80035, 76.72759</td><td>5.85 m bgl</td><td>2026-04-04 (290 obs)</td></tr>
-      <tr><td><strong>KLKTMOW19</strong> (Poonjar LP School)</td><td>KSGWD Dug Well (5.29 m)</td><td>9.67222, 76.81445</td><td>2.31 m bgl</td><td>2025-07-01 (273 obs)</td></tr>
-      <tr><td><strong>KIDANGOOR (CWC)</strong></td><td>CWC Daily Stage &amp; Discharge</td><td>9.67500, 76.60278</td><td>14.38 m&sup3;/s (h=0.80 m)</td><td>2026-11-26 09:00</td></tr>
-      <tr><td><strong>KALATHUKADAVU (CWC)</strong></td><td>CWC Daily Discharge Gauge</td><td>9.71972, 76.77833</td><td>2.60 m&sup3;/s (h=23.0 m)</td><td>2026-10-31 08:00</td></tr>
-      <tr><td><strong>PALA River Telemetry</strong></td><td>Kerala SW Hourly Telemetry (Hist.)</td><td>9.70111, 76.68222</td><td>6.50 m stage</td><td>2022-11-25 (15,771 rows)</td></tr>
-      <tr><td><strong>ERATTUPETTA-RH Rain</strong></td><td>Kerala SW Daily Rain Gauge</td><td>9.68667, 76.77639</td><td>3,843.3 mm/yr mean</td><td>2023-12-19 (4,554 days)</td></tr>
-    </tbody>
-  </table>
-
-  <p style="font-size: 9pt; margin-bottom: 4px;"><strong>All 24 CGWB Quarterly Observation Wells Inside the 25 &times; 30 Focus Grid</strong> (sampled Apr 2022&ndash;Apr 2023; combined with 11 inside-grid &amp; perimeter KSGWD wells in UTM 43N Ordinary Kriging; note CGWB <code>Punjar</code> at <code>0.07 m</code> drives cell #148&rsquo;s <code>1.98 m</code> year-round waterlogging mask, while earlier KSGWD wells <code>KLKTMOW18</code> Pala HS, <code>KLKTMOW21</code> Uzhavoor, <code>KLKTMOW24</code> Ramapuram, <code>KLKTMPZBW27</code> Thalanadu, and <code>KLKTMPZBW28</code> also contribute multi-year Kriging depth averages):</p>
-  <table class="doc-table compact">
-    <thead>
-      <tr>
-        <th>CGWB Well</th><th>Lat, Lon</th><th>DTWL</th>
-        <th>CGWB Well</th><th>Lat, Lon</th><th>DTWL</th>
-        <th>CGWB Well</th><th>Lat, Lon</th><th>DTWL</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Edamaruku</strong></td><td>9.7400, 76.7636</td><td>2.97 m</td><td><strong>Kadaplamattom</strong></td><td>9.7150, 76.6092</td><td>5.10 m</td><td><strong>Kidangoor</strong></td><td>9.6694, 76.6111</td><td>4.00 m</td></tr>
-      <tr><td><strong>Kidangur-R1</strong></td><td>9.6667, 76.6086</td><td>4.00 m</td><td><strong>Kollappally</strong></td><td>9.7644, 76.6997</td><td>4.14 m</td><td><strong>Kozhuvanal</strong></td><td>9.6500, 76.6583</td><td>4.61 m</td></tr>
-      <tr><td><strong>Kummannur</strong></td><td>9.6883, 76.6217</td><td>5.44 m</td><td><strong>Marangattu palli</strong></td><td>9.7411, 76.6144</td><td>2.32 m</td><td><strong>Melukavu Mattom</strong></td><td>9.7853, 76.7617</td><td>4.77 m</td></tr>
-      <tr><td><strong>Mutholi</strong></td><td>9.6928, 76.6567</td><td>5.82 m</td><td><strong>Narianganam</strong></td><td>9.7297, 76.7389</td><td>2.85 m</td><td><strong>Palai</strong></td><td>9.7111, 76.6806</td><td>4.19 m</td></tr>
-      <tr><td><strong>Panackapalam Jn</strong></td><td>9.6997, 76.7583</td><td>5.15 m</td><td><strong>Ponad</strong></td><td>9.7375, 76.6700</td><td>9.34 m</td><td><strong>Poonjar</strong></td><td>9.6736, 76.7958</td><td>5.68 m</td></tr>
-      <tr><td><strong>Pravithanam</strong></td><td>9.7458, 76.7014</td><td>4.55 m</td><td><strong>Punjar</strong></td><td>9.6667, 76.8000</td><td><strong>0.07 m</strong></td><td><strong>Ramapuram (R1)</strong></td><td>9.8000, 76.6500</td><td>4.22 m</td></tr>
-      <tr><td><strong>Teekoy</strong></td><td>9.6994, 76.8089</td><td>3.79 m</td><td><strong>Thidanad</strong></td><td>9.6575, 76.7706</td><td>4.03 m</td><td><strong>Urulikunnam</strong></td><td>9.6417, 76.7194</td><td>2.81 m</td></tr>
-      <tr><td><strong>Uzhavoor (R1)</strong></td><td>9.7919, 76.6108</td><td>2.72 m</td><td><strong>Vailkanampara</strong></td><td>9.6681, 76.7819</td><td>4.84 m</td><td><strong>Veyilnanampara</strong></td><td>9.6717, 76.7808</td><td>5.24 m</td></tr>
-    </tbody>
-  </table>
-
-  <h2 class="section-heading">5. AI Validation &amp; Hydrogeological Forecasts (Zero Leakage)</h2>
+  <h2 class="section-heading">5. How Many AI Models Were Trained &amp; How We Trained Them</h2>
+  <p>We trained <strong>2 production XGBoost models</strong> (plus <strong>1 secondary 25-year verification model</strong>) using strict geographic and chronological isolation in <code>models/train_models.py</code> so the AI never memorizes test answers:</p>
   <div class="callout-blue">
     <ul>
-      <li><strong>Spatial Classifier (SE Quadrant Held Out):</strong> Trained on 570 cells (NW/NE/SW) and tested on 180 completely unseen SE Quadrant cells &rarr; <strong>92.78% Accuracy</strong> (Macro F1: <strong>0.8592</strong>). Top real predictors: Rubber/Plantation LULC (31.56%), Copernicus Slope (19.65%), Highland Forest (16.04%).</li>
-      <li><strong>Temporal DWLR Forecaster (7-Week Purge Embargo):</strong> Trained on 176 weeks (<code>2021-05-02 &rarr; 2024-12-15</code>), purged 7 overlapping lag weeks, tested on 90 unseen future weeks (<code>2025-02-09 &rarr; 2026-11-22</code>) &rarr; <strong>R&sup2; = 0.8229</strong>, <strong>RMSE = 45.7 cm</strong>, <strong>MAE = 32.3 cm</strong>. Secondary 25-year monthly KSGWD benchmark (81 test months): <strong>R&sup2; = 0.6380</strong>, <strong>RMSE = 47.9 cm</strong>.</li>
+      <li><strong>Model 1 &mdash; Spatial Recharge Suitability Classifier (<code>site_selection_xgb.json</code>):</strong> A 3-class <code>XGBClassifier</code> (<code>n_estimators=200</code>, <code>max_depth=4</code>, <code>learning_rate=0.06</code>, <code>subsample=0.85</code>) classifying cells as High (&ge;62), Moderate (48&ndash;61.9), or Low/Excluded (&lt;48) across 10 features (rainfall, SoilGrids <i>K</i><sub>sat</sub>, Copernicus slope, KSGWD weathering depth, groundwater depth, drainage density, river distance, and 3 LULC classes). Trained on <strong>570 cells</strong> (NW, NE, SW quadrants) and tested via <strong>Spatial Block Cross-Validation</strong> on <strong>180 completely unseen SE Quadrant cells</strong> &rarr; <strong>92.78% Accuracy</strong> (Macro F1: <strong>0.8592</strong>). Top predictors: Rubber/Plantation LULC (31.56%), Slope (19.65%), Highland Forest (16.04%).</li>
+      <li><strong>Model 2 &mdash; Temporal Groundwater Head Forecaster (<code>gw_prediction_xgb.json</code>):</strong> An <code>XGBRegressor</code> (<code>n_estimators=220</code>, <code>max_depth=2</code>, <code>learning_rate=0.04</code>, <code>reg_lambda=2.0</code>) trained on <strong>12 meteorological, river &amp; lagged memory features</strong> (seasonal <code>sin/cos_doy</code>, ERA5 rain + 2-wk/4-wk sums, temperature, ET<sub>0</sub>, 0&ndash;7 cm &amp; 7&ndash;28 cm soil moisture, lagged CWC Kidangoor discharge, and 1-wk / 2-wk lagged DWLR depth). Trained on <strong>176 weeks</strong> (<code>2021-05-02 &rarr; 2024-12-15</code>), separated by a strict <strong>7-week purge embargo</strong> so overlapping 4-week rolling sums and lags never leak, then evaluated on <strong>90 unseen future weeks</strong> (<code>2025-02-09 &rarr; 2026-11-22</code>) &rarr; <strong>R&sup2; = 0.8229</strong>, <strong>RMSE = 45.7 cm</strong>, <strong>MAE = 32.3 cm</strong>.</li>
+      <li><strong>Secondary Benchmark &mdash; 25-Year KSGWD Monthly Verification Model:</strong> A separate <code>XGBRegressor</code> (<code>n_estimators=150</code>, <code>max_depth=3</code>) trained on the first 72% (2001&ndash;2019) of <strong>300 monthly KSGWD well observations</strong> across 8 consistent long-term wells with a 3-month purge gap, confirming generalization over multi-decadal cycles on <strong>81 unseen test months</strong> &rarr; <strong>R&sup2; = 0.6380</strong>, <strong>RMSE = 47.9 cm</strong>, <strong>MAE = 35.6 cm</strong>.</li>
     </ul>
   </div>
 
