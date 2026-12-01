@@ -1,5 +1,6 @@
 import os
 import sys
+from urllib.parse import unquote
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
@@ -22,7 +23,7 @@ async def normalize_vercel_paths(request: Request, call_next):
     if "__path__=" in query_string:
         for param in query_string.split("&"):
             if param.startswith("__path__="):
-                sub = param.split("=", 1)[1].split("&")[0]
+                sub = unquote(param.split("=", 1)[1].split("&")[0])
                 extracted_path = f"/{sub.lstrip('/')}"
                 break
 

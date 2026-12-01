@@ -397,30 +397,23 @@ async def vercel_catch_all(request: Request, full_path: str):
         return await get_groundwater_series(freq=freq_param)
     elif "basin_volume" in token or "nrt" in token:
         return await get_basin_volumes()
-    elif "optimize_recharge" in token:
-        try:
-            body = await request.json()
-            req = OptimizeRechargeRequest(**body)
-            return await optimize_recharge(req)
-        except Exception:
-            req = OptimizeRechargeRequest(budget_inr=1500000.0)
-            return await optimize_recharge(req)
-    elif "water_balance" in token:
-        try:
-            body = await request.json()
-            req = WaterBalanceRequest(**body)
-            return await simulate_water_balance(req)
-        except Exception:
-            req = WaterBalanceRequest(pumping_rate_mld=4.5, mazha_recharge_boost_mld=1.2, duration_weeks=52)
-            return await simulate_water_balance(req)
-    elif "cutoff" in token:
-        try:
-            body = await request.json()
-            req = CutoffSensitivityRequest(**body)
-            return await evaluate_cutoff_sensitivity(req)
-        except Exception:
-            req = CutoffSensitivityRequest(rainfall_mm=35.0)
-            return await evaluate_cutoff_sensitivity(req)
+
+    post_handlers = [
+        ("optimize_recharge", OptimizeRechargeRequest, optimize_recharge, dict(budget_inr=1500000.0)),
+        ("water_balance", WaterBalanceRequest, simulate_water_balance, dict(pumping_rate_mld=4.5, mazha_recharge_boost_mld=1.2, duration_weeks=52)),
+        ("cutoff", CutoffSensitivityRequest, evaluate_cutoff_sensitivity, dict(rainfall_mm=35.0)),
+        ("harvest", HarvestSimRequest, simulate_harvest, dict(rainfall_mm=3281.2, roof_area_sqm=30535.3)),
+        ("vwba", VwbaSimRequest, simulate_vwba, dict(baseline_recharge_kl=10019.2, mazha_recharge_kl=34763.1, capex_inr=765000.0, annual_opex_inr=38250.0)),
+        ("site_eval", SiteEvalRequest, evaluate_site, dict(slope_deg=3.38, weathering_depth_m=8.2, soil_permeability_mmh=4.8)),
+    ]
+    for key, req_cls, fn, defaults in post_handlers:
+        if key in token:
+            try:
+                body = await request.json()
+                req = req_cls(**body)
+            except Exception:
+                req = req_cls(**defaults)
+            return await fn(req)
 
     return JSONResponse(status_code=200, content={
         "status": "online",
