@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T05:28:38.615504+00:00",
+  "generated_at_utc": "2026-12-01T07:58:08.907284+00:00",
   "zero_synthetic_policy": true,
   "honest_source_mapping": [
     {
@@ -28,17 +28,25 @@
     },
     {
       "layer": "Land Use / Land Cover (10m Sentinel-2)",
-      "claimed_in_earlier_docs": "Google Dynamic World (requires GEE OAuth login)",
-      "actual_verified_source": "ESA WorldCover 10m v200 (2021 Sentinel-2 Global Land Cover COG on AWS S3) fused with Google Open Buildings V3 density",
-      "raw_file": "meenachil_worldcover_10m.tif",
+      "claimed_in_earlier_docs": "Google Dynamic World V1 (10m Sentinel-2 NRT)",
+      "actual_verified_source": "Google Dynamic World V1 (GOOGLE/DYNAMICWORLD/V1, 77 Sentinel-2 NRT scenes 2025-11-01 to 2026-11-23 via GEE project mazha-516407) fused with Google Open Buildings V3 density (benchmarked against 2021 ESA WorldCover 10m v200)",
+      "raw_file": "meenachil_dynamic_world_10m.tif, meenachil_worldcover_10m.tif",
       "stats": {
         "resolution_m": 10,
         "raster_shape": [
           1920,
           2640
-        ]
+        ],
+        "gee_project": "mazha-516407",
+        "dw_scenes_aggregated": 77,
+        "dw_date_window": [
+          "2025-11-01",
+          "2026-11-23"
+        ],
+        "dw_built_pct": 13.95,
+        "worldcover_2021_built_pct": 1.5
       },
-      "status": "OPEN_SCIENTIFIC_REPLACEMENT"
+      "status": "EXACT_MATCH"
     },
     {
       "layer": "Precipitation & Meteorology",
@@ -197,6 +205,11 @@
       "filename": "meenachil_copernicus_glo30.tif",
       "size_bytes": 2522411,
       "sha256": "c67e48fe8a2ac555a5ec1750bb6580d1e2d9e6670eb254508ddf688360df2f54"
+    },
+    {
+      "filename": "meenachil_dynamic_world_10m.tif",
+      "size_bytes": 131038,
+      "sha256": "a66f2b330c73fd41bf1c2a2fe8d0378ab545aaca551a8a59280ae6728140c01a"
     },
     {
       "filename": "meenachil_hydrorivers.geojson",

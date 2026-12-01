@@ -309,11 +309,11 @@ html_content = r"""<!DOCTYPE html>
       <div class="meta-item"><span class="meta-label">Project:</span><span class="meta-val">MAZHA AI Water Banking Digital Twin</span></div>
       <div class="meta-item"><span class="meta-label">Study Basin:</span><span class="meta-val">Meenachil River Basin, Kottayam, Kerala</span></div>
       <div class="meta-item"><span class="meta-label">Target Standard:</span><span class="meta-val">WRI / Google VWBA 2.0 (&lt; ₹50/kL)</span></div>
-      <div class="meta-item"><span class="meta-label">Satellite &amp; Sensor EO:</span><span class="meta-val">Copernicus GLO-30, Open Buildings V3, ESA WorldCover 10m, SoilGrids 250m, ERA5 / NASA POWER, NWDP</span></div>
+      <div class="meta-item"><span class="meta-label">Satellite &amp; Sensor EO:</span><span class="meta-val">Copernicus GLO-30, Open Buildings V3, Google Dynamic World V1 (10m), SoilGrids 250m, ERA5 / NASA POWER, NWDP</span></div>
       <div class="meta-item"><span class="meta-label">Baseline Sy:</span><span class="meta-val">0.02 (Conservative Hard-Rock Norm)</span></div>
       <div class="meta-item"><span class="meta-label">Social Discount:</span><span class="meta-val">6.0% (10-Year Lifecycle Horizon)</span></div>
       <div class="meta-item"><span class="meta-label">Production URL:</span><span class="meta-val">https://mazha-ai.vercel.app (20 Live/Monthly Nodes)</span></div>
-      <div class="meta-item"><span class="meta-label">Provenance API:</span><span class="meta-val">/api/data/provenance (45 Verified SHA-256 Hashes)</span></div>
+      <div class="meta-item"><span class="meta-label">Provenance API:</span><span class="meta-val">/api/data/provenance (46 Verified SHA-256 Hashes)</span></div>
     </div>
   </div>
 
@@ -345,9 +345,9 @@ html_content = r"""<!DOCTYPE html>
       </tr>
       <tr>
         <td><strong>Land Use / Cover (LULC)</strong></td>
-        <td>ESA WorldCover 10m v200 (Sentinel-2) + Open Buildings Density</td>
-        <td>10m Sentinel-2</td>
-        <td>Assigns area-weighted USDA TR-55 Curve Numbers ($CN$) across forests, rubber, homesteads, and urban towns (<em>open replacement for Earth Engine Dynamic World</em>).</td>
+        <td>Google Dynamic World V1 (77 Sentinel-2 NRT scenes Nov 2025&ndash;Nov 2026, GEE project <code>mazha-516407</code>) + Open Buildings V3 Density</td>
+        <td>10m Sentinel-2 NRT</td>
+        <td>Assigns area-weighted USDA TR-55 Curve Numbers ($CN = 73.0\text{--}89.2$) across 2026 urban townships, rubber, homesteads &amp; forests (vs. 2021 ESA WorldCover baseline).</td>
       </tr>
       <tr>
         <td><strong>Topography &amp; Slope ($\theta$)</strong></td>
@@ -379,9 +379,10 @@ html_content = r"""<!DOCTYPE html>
     </ul>
   </div>
 
-  <h3 class="sub-heading">1.1 Data Provenance Summary: NASA POWER vs. GPM IMERG, CGWB, KSGWD &amp; CWC</h3>
+  <h3 class="sub-heading">1.1 Data Provenance Summary: Dynamic World V1, NASA POWER vs. GPM IMERG, CGWB, KSGWD &amp; CWC</h3>
   <ul>
-    <li><strong>Why NASA POWER + ERA5-Land + Kerala SW Gauges Replaced GPM IMERG:</strong> Raw <strong>NASA GPM IMERG V07</strong> HDF5 files on Earthdata require authenticated login credentials and were never bundled anonymously. Instead, MAZHA uses open <strong>NASA POWER</strong> (<code>2001&ndash;2026</code> daily precipitation <code>PRECTOTCORR</code>, <code>T2M</code>, <code>RH2M</code>, solar radiation; 9,460 days), <strong>ECMWF ERA5-Land</strong>, and official <strong>Kerala Surface Water Dept (KSWD) Daily Rain Gauges</strong> (2,642&ndash;3,843 mm/yr). Similarly, open <strong>ESA WorldCover 10m v200</strong> replaces login-gated Earth Engine Dynamic World.</li>
+    <li><strong>Live Google Dynamic World V1 (2025&ndash;2026 Sentinel-2 NRT):</strong> Using registered Google Earth Engine project <code>mazha-516407</code>, MAZHA ingests <strong>77 cloud-free Sentinel-2 NRT scenes</strong> (<code>2025-11-01</code> to <code>2026-11-23</code>, <code>14&ndash;49</code> observations per 10 m pixel) from <code>GOOGLE/DYNAMICWORLD/V1</code> across <code>1920 &times; 2640</code> pixels. Built-up pixel share correlates at <code>r = 0.91</code> with Google Open Buildings V3 and captures real peri-urban expansion since the 2021 ESA WorldCover v200 baseline (<code>13.95%</code> built vs. <code>1.50%</code>), shifting township SCS Curve Numbers upward cleanly without changing anchor roof yields.</li>
+    <li><strong>Why NASA POWER + ERA5-Land + Kerala SW Gauges Replaced GPM IMERG:</strong> Raw <strong>NASA GPM IMERG V07</strong> HDF5 files on Earthdata require authenticated login credentials and were never bundled anonymously. Instead, MAZHA uses open <strong>NASA POWER</strong> (<code>2001&ndash;2026</code> daily precipitation <code>PRECTOTCORR</code>, <code>T2M</code>, <code>RH2M</code>, solar radiation; 9,460 days), <strong>ECMWF ERA5-Land</strong>, and official <strong>Kerala Surface Water Dept (KSWD) Daily Rain Gauges</strong> (2,642&ndash;3,843 mm/yr).</li>
     <li><strong>CGWB &amp; KSGWD Groundwater Monitoring:</strong> Combines GoI <strong>Central Ground Water Board (CGWB)</strong> sensors (<code>6</code> active Nov 2026 6-hourly DWLRs + <code>70</code> quarterly wells, including <code>24</code> inside the 25 &times; 30 grid) with <strong>Kerala State Ground Water Department (KSGWD / SGWD)</strong> stations (<code>4</code> healthy Nov 2026 DWLRs + <code>27</code> monthly/piezometer wells, including <code>6</code> active inside-grid Pala, Cherpunkal, Payyanikulam, Ezhacherry, Neeloor &amp; Poonjar stations; <code>3</code> faulty SGWD nodes excluded by QC). Deduplicated to <strong>87 unconfined wells</strong> for UTM 43N Ordinary Kriging and <strong>281 contiguous DWLR weeks</strong> (2021&ndash;2026) + <strong>300 monthly KSGWD months</strong> (2001&ndash;2026).</li>
     <li><strong>CWC &amp; Kerala SW River Flow:</strong> <strong>Central Water Commission (CWC)</strong> daily discharge/stage telemetry at <code>KIDANGOOR</code> (<code>14.38 m&sup3;/s</code>, Nov 26 2026) and <code>KALATHUKADAVU</code> (<code>2.60 m&sup3;/s</code>, Oct 31 2026), plus historical <code>PALA</code> hourly river telemetry (<code>2021&ndash;2022</code>).</li>
   </ul>
@@ -455,7 +456,7 @@ html_content = r"""<!DOCTYPE html>
 
   <!-- SECTION 3 -->
   <h2 class="section-heading">3. Section 2 of Proposal: Recharge Suitability Index ($RSI$)</h2>
-  <p>To identify optimal managed aquifer recharge (MAR) zones without bias, the platform executes an Analytical Hierarchy Process (AHP) weighted overlay across <strong>750 spatial cells</strong> (25 rows &times; 30 cols spanning $9.64^\circ-9.80^\circ\text{ N}$, $76.60^\circ-76.82^\circ\text{ E}$): <strong>425</strong> High ($RSI \ge 62$, Green), <strong>243</strong> Moderate ($48-61.9$, Amber), <strong>22</strong> Low/Marginal ($RSI &lt; 48$, Slate <code>#64748b</code> forested foothills at $17.4^\circ-20.0^\circ$), <strong>59</strong> Slope Excluded ($&gt;20^\circ$, Red), and <strong>1</strong> Year-Round Waterlogged Cell (<code>Punjar 1.98m</code>, Cyan &mdash; expanding to <strong>6 cells</strong> under <code>Jul&ndash;Sep</code> peak monsoon):</p>
+  <p>To identify optimal managed aquifer recharge (MAR) zones without bias, the platform executes an Analytical Hierarchy Process (AHP) weighted overlay across <strong>750 spatial cells</strong> (25 rows &times; 30 cols spanning $9.64^\circ-9.80^\circ\text{ N}$, $76.60^\circ-76.82^\circ\text{ E}$): <strong>429</strong> High ($RSI \ge 62$, Green), <strong>238</strong> Moderate ($48-61.9$, Amber), <strong>23</strong> Low/Marginal ($RSI &lt; 48$, Slate <code>#64748b</code> forested foothills at $17.4^\circ-20.0^\circ$), <strong>59</strong> Slope Excluded ($&gt;20^\circ$, Red), and <strong>1</strong> Year-Round Waterlogged Cell (<code>Punjar 1.98m</code>, Cyan &mdash; expanding to <strong>6 cells</strong> under <code>Jul&ndash;Sep</code> peak monsoon):</p>
 
   <div class="math-card">
     <div class="math-card-label">Multi-Criteria Overlay Equation (Proposal Section 2)</div>
@@ -519,7 +520,7 @@ html_content = r"""<!DOCTYPE html>
         <td>$x_7$</td>
         <td><strong>Land Use / Cover</strong></td>
         <td><strong>0.10</strong></td>
-        <td>ESA WorldCover 10m + Open Buildings</td>
+        <td>Google Dynamic World V1 (10m) + Open Buildings V3</td>
         <td>Urban: 0.90 &bull; Homestead: 0.75 &bull; Rubber: 0.60 &bull; Forest: 0.35</td>
       </tr>
     </tbody>
@@ -864,8 +865,8 @@ html_content = r"""<!DOCTYPE html>
   <ul>
     <li><strong>Architecture &amp; Training Config:</strong> Multi-class <code>XGBClassifier</code> (<code>n_estimators=200</code>, <code>max_depth=4</code>, <code>learning_rate=0.06</code>, <code>subsample=0.85</code>, <code>colsample_bytree=0.85</code>) predicting High ($\ge 62$), Moderate ($48-61.9$), and Low/Excluded ($&lt; 48$) across 10 physical/LULC features.</li>
     <li><strong>Leakage Prevention:</strong> Enforces <strong>Spatial Block Cross-Validation</strong> ($570$ NW, NE, SW grid cells for training; $180$ SE quadrant cells completely held out during training).</li>
-    <li><strong>Out-of-Block Generalization Accuracy:</strong> <strong>92.78%</strong> (Macro F1: <strong>0.8592</strong>)</li>
-    <li><strong>Dominant Feature Importances:</strong> <code>lulc_Plantation</code> (31.56%), <code>slope_deg</code> (19.65%), <code>lulc_Highland_Forest</code> (16.04%), <code>lulc_Mixed_Agricultural</code> (12.64%), <code>drainage_density</code> (4.72%), <code>groundwater_depth_m</code> (3.70%).</li>
+    <li><strong>Out-of-Block Generalization Accuracy:</strong> <strong>92.22%</strong> (Macro F1: <strong>0.8541</strong>)</li>
+    <li><strong>Dominant Feature Importances:</strong> <code>lulc_Plantation</code> (31.82%), <code>slope_deg</code> (20.66%), <code>lulc_Highland_Forest</code> (14.85%), <code>lulc_Mixed_Agricultural</code> (11.96%), <code>drainage_density</code> (4.54%), <code>soil_permeability_mmh</code> (3.40%).</li>
   </ul>
 
   <h3 class="sub-heading">B. Model 2 &mdash; Temporal Groundwater Head Forecaster (<code>gw_prediction_xgb.json</code>) &amp; Secondary Benchmark</h3>

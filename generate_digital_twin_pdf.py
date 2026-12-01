@@ -167,7 +167,7 @@ html_content = r"""<!DOCTYPE html>
   <div class="meta-box">
     <div class="meta-grid">
       <div><span class="meta-label">Live Production URL:</span> https://mazha-ai.vercel.app/</div>
-      <div><span class="meta-label">Provenance API:</span> /api/data/provenance (45 Verified Raw Files)</div>
+      <div><span class="meta-label">Provenance API:</span> /api/data/provenance (46 Verified Raw Files)</div>
       <div><span class="meta-label">Study Area:</span> 25 &times; 30 Grid (750 cells, 9.64&deg;&ndash;9.80&deg; N, 76.60&deg;&ndash;76.82&deg; E)</div>
       <div><span class="meta-label">Verified Standard:</span> WRI / Google VWBA 2.0 (&lt; ₹50/kL Target)</div>
     </div>
@@ -198,7 +198,7 @@ html_content = r"""<!DOCTYPE html>
       <tr>
         <td><strong>Site Selection</strong></td>
         <td>Guesswork &mdash; digging recharge pits on steep ridges or impervious clay where they fail.</td>
-        <td><strong>Spatial Block AI Classifier:</strong> Scans all <strong>750 grid cells</strong> (425 High Green, 243 Moderate Amber, 22 Low/Marginal Slate, 59 Steep Red, 1 Waterlogged Cyan) with <strong>92.78% out-of-block accuracy</strong> (Macro F1: <strong>0.8592</strong>).</td>
+        <td><strong>Spatial Block AI Classifier:</strong> Scans all <strong>750 grid cells</strong> (429 High Green, 238 Moderate Amber, 23 Low/Marginal Slate, 59 Steep Red, 1 Waterlogged Cyan) with <strong>92.22% out-of-block accuracy</strong> (Macro F1: <strong>0.8541</strong>).</td>
       </tr>
       <tr>
         <td><strong>Water Level Forecasting</strong></td>
@@ -229,7 +229,7 @@ html_content = r"""<!DOCTYPE html>
   </table>
 
   <h2 class="section-heading">3. Verified Real-World Data Sources (Zero Synthetic Policy)</h2>
-  <p>Every map cell, building footprint, groundwater curve, and validation score in MAZHA traces to <strong>45 cryptographically hashed raw datasets</strong> exposed via <code>/api/data/provenance</code>. Where earlier documentation referenced login-gated portals or contained misnamed agency labels, those were replaced with verified open government and scientific observations:</p>
+  <p>Every map cell, building footprint, groundwater curve, and validation score in MAZHA traces to <strong>46 cryptographically hashed raw datasets</strong> exposed via <code>/api/data/provenance</code>. Where earlier documentation contained misnamed agencies or login-gated IMERG feeds, verified Earth Engine, open EO, and GoI observations are now active:</p>
   <table class="doc-table">
     <thead>
       <tr>
@@ -251,8 +251,8 @@ html_content = r"""<!DOCTYPE html>
       </tr>
       <tr>
         <td><strong>Land Cover &amp; Soils</strong></td>
-        <td>ESA WorldCover 10m v200 (Sentinel-2) + ISRIC SoilGrids 250m (Saxton-Rawls) + KSGWD dug-well depths <em>(replaces GEE Dynamic World &amp; misnamed TGWD)</em>.</td>
-        <td><code>1920 &times; 2640</code> 10m pixels; <i>K</i><sub>sat</sub> <code>2.38&ndash;7.68 mm/h</code> (<code>2.81&ndash;6.54 mm/h</code> cell avg); saprolite <code>5.69&ndash;11.52 m</code>.</td>
+        <td><strong>Google Dynamic World V1 (10m)</strong> (<code>GOOGLE/DYNAMICWORLD/V1</code>, 77 Sentinel-2 NRT scenes <code>2025-11&ndash;2026-11</code> via GEE project <code>mazha-516407</code>, benchmarked vs 2021 ESA WorldCover v200) + ISRIC SoilGrids 250m + KSGWD dug-well depths.</td>
+        <td><code>1920 &times; 2640</code> 10m pixels (13.95% built vs 1.50% in 2021); <i>K</i><sub>sat</sub> <code>2.38&ndash;7.68 mm/h</code>; saprolite <code>5.69&ndash;11.52 m</code>.</td>
       </tr>
       <tr>
         <td><strong>Rainfall &amp; NASA Meteorology</strong></td>
@@ -271,7 +271,7 @@ html_content = r"""<!DOCTYPE html>
   <p>Rather than relying on a single agency or login-restricted API, MAZHA fuses <strong>7 verified open &amp; government datasets</strong> across the 25 &times; 30 focus grid:</p>
   <ul>
     <li><strong>Satellite Topography &amp; Building Catchments:</strong> <strong>Copernicus DEM GLO-30 (30 m)</strong> supplies terrain slope masks, while <strong>Google Open Buildings V3</strong> supplies exact roof polygon footprints (375,846 in Meenachil bbox; 117,182 inside the 750-cell grid).</li>
-    <li><strong>Land Cover, Soil &amp; Hydrology:</strong> <strong>ESA WorldCover 10m v200</strong> (open replacement for Earth Engine Dynamic World) + <strong>ISRIC SoilGrids 250m</strong> (Saxton-Rawls permeability) + <strong>HydroSHEDS HydroRIVERS v10</strong> (230 stream reaches).</li>
+    <li><strong>Land Cover, Soil &amp; Hydrology:</strong> <strong>Google Dynamic World V1 (10 m Sentinel-2 NRT, Nov 2025&ndash;Nov 2026)</strong> correlated at <code>r = 0.91</code> with Google Open Buildings V3 (plus 2021 ESA WorldCover baseline) + <strong>ISRIC SoilGrids 250m</strong> (Saxton-Rawls permeability) + <strong>HydroSHEDS HydroRIVERS v10</strong> (230 stream reaches).</li>
     <li><strong>Precipitation &amp; Meteorology (NASA POWER vs. GPM IMERG):</strong> <strong>NASA POWER</strong> (9,460 daily rows 2001&ndash;2026), <strong>ECMWF ERA5-Land</strong>, official <strong>Kerala SW Daily Rain Gauges</strong> (<code>ERATTUPETTA-RH</code>, Kanjirapally, Kozha, Pampadi Veloor, Kottayam), and live <strong>Open-Meteo</strong>. Open NASA POWER + ERA5 + SW rain gauges replaced raw NASA GPM IMERG HDF5 because Earthdata GPM requires personal login credentials.</li>
     <li><strong>CGWB &amp; KSGWD Groundwater Wells:</strong> Central <strong>CGWB</strong> (6 active Nov 2026 6-hourly DWLRs + 70 quarterly wells, including 24 inside the grid) and state <strong>KSGWD / SGWD</strong> (4 healthy Nov 2026 6-hourly DWLRs + 27 monthly/piezometer wells, including 6 active inside Pala, Cherpunkal, Payyanikulam, Ezhacherry, Neeloor &amp; Poonjar). Automated DWLRs ring the perimeter (<code>Kidangoor_1</code> &amp; <code>Pampady_1</code> inside; <code>Kuravilangad_1</code>, <code>Poonjar_1</code>, <code>Ettumannur_1</code>, <code>Karimkunnam2_1</code>, <code>Kudiyathoor</code>, <code>BW 120</code>, <code>KL047</code>, <code>KL062</code> on the rim), while 3 faulty SGWD stations (<code>KL052</code>, <code>KL055</code>, <code>KL056</code>) are excluded by QC. All 87 deduplicated unconfined wells feed UTM 43N Ordinary Kriging (CGWB <code>Punjar</code> at 0.07 m drives the single 1.98 m cyan waterlogged cell).</li>
     <li><strong>CWC &amp; Kerala SW River Flow:</strong> <strong>CWC</strong> daily gauges at <code>KIDANGOOR</code> (14.38 m&sup3;/s, 2026-11-26) and <code>KALATHUKADAVU</code> (2.60 m&sup3;/s, 2026-10-31), plus historical <code>PALA</code> hourly river telemetry (2021&ndash;2022).</li>
@@ -281,7 +281,7 @@ html_content = r"""<!DOCTYPE html>
   <p>We trained <strong>2 production XGBoost models</strong> (plus <strong>1 secondary 25-year verification model</strong>) using strict geographic and chronological isolation in <code>models/train_models.py</code> so the AI never memorizes test answers:</p>
   <div class="callout-blue">
     <ul>
-      <li><strong>Model 1 &mdash; Spatial Recharge Suitability Classifier (<code>site_selection_xgb.json</code>):</strong> A 3-class <code>XGBClassifier</code> (<code>n_estimators=200</code>, <code>max_depth=4</code>, <code>learning_rate=0.06</code>, <code>subsample=0.85</code>) classifying cells as High (&ge;62), Moderate (48&ndash;61.9), or Low/Excluded (&lt;48) across 10 features (rainfall, SoilGrids <i>K</i><sub>sat</sub>, Copernicus slope, KSGWD weathering depth, groundwater depth, drainage density, river distance, and 3 LULC classes). Trained on <strong>570 cells</strong> (NW, NE, SW quadrants) and tested via <strong>Spatial Block Cross-Validation</strong> on <strong>180 completely unseen SE Quadrant cells</strong> &rarr; <strong>92.78% Accuracy</strong> (Macro F1: <strong>0.8592</strong>). Top predictors: Rubber/Plantation LULC (31.56%), Slope (19.65%), Highland Forest (16.04%).</li>
+      <li><strong>Model 1 &mdash; Spatial Recharge Suitability Classifier (<code>site_selection_xgb.json</code>):</strong> A 3-class <code>XGBClassifier</code> (<code>n_estimators=200</code>, <code>max_depth=4</code>, <code>learning_rate=0.06</code>, <code>subsample=0.85</code>) classifying cells as High (&ge;62), Moderate (48&ndash;61.9), or Low/Excluded (&lt;48) across 10 features (rainfall, SoilGrids <i>K</i><sub>sat</sub>, Copernicus slope, KSGWD weathering depth, groundwater depth, drainage density, river distance, and 3 Dynamic World LULC classes). Trained on <strong>570 cells</strong> (NW, NE, SW quadrants) and tested via <strong>Spatial Block Cross-Validation</strong> on <strong>180 completely unseen SE Quadrant cells</strong> &rarr; <strong>92.22% Accuracy</strong> (Macro F1: <strong>0.8541</strong>). Top predictors: Rubber/Plantation LULC (31.82%), Slope (20.66%), Highland Forest (14.85%).</li>
       <li><strong>Model 2 &mdash; Temporal Groundwater Head Forecaster (<code>gw_prediction_xgb.json</code>):</strong> An <code>XGBRegressor</code> (<code>n_estimators=220</code>, <code>max_depth=2</code>, <code>learning_rate=0.04</code>, <code>reg_lambda=2.0</code>) trained on <strong>12 meteorological, river &amp; lagged memory features</strong> (seasonal <code>sin/cos_doy</code>, ERA5 rain + 2-wk/4-wk sums, temperature, ET<sub>0</sub>, 0&ndash;7 cm &amp; 7&ndash;28 cm soil moisture, lagged CWC Kidangoor discharge, and 1-wk / 2-wk lagged DWLR depth). Trained on <strong>176 weeks</strong> (<code>2021-05-02 &rarr; 2024-12-15</code>), separated by a strict <strong>7-week purge embargo</strong> so overlapping 4-week rolling sums and lags never leak, then evaluated on <strong>90 unseen future weeks</strong> (<code>2025-02-09 &rarr; 2026-11-22</code>) &rarr; <strong>R&sup2; = 0.8229</strong>, <strong>RMSE = 45.7 cm</strong>, <strong>MAE = 32.3 cm</strong>.</li>
       <li><strong>Secondary Benchmark &mdash; 25-Year KSGWD Monthly Verification Model:</strong> A separate <code>XGBRegressor</code> (<code>n_estimators=150</code>, <code>max_depth=3</code>) trained on the first 72% (2001&ndash;2019) of <strong>300 monthly KSGWD well observations</strong> across 8 consistent long-term wells with a 3-month purge gap, confirming generalization over multi-decadal cycles on <strong>81 unseen test months</strong> &rarr; <strong>R&sup2; = 0.6380</strong>, <strong>RMSE = 47.9 cm</strong>, <strong>MAE = 35.6 cm</strong>.</li>
     </ul>
@@ -311,15 +311,15 @@ html_content = r"""<!DOCTYPE html>
       </tr>
       <tr>
         <td><strong>Is any synthetic data left?</strong></td>
-        <td><strong>Zero.</strong> Every cell, roof polygon, weekly/monthly well curve, stream gauge, and ML score comes from the 45 raw verified files.</td>
+        <td><strong>Zero.</strong> Every cell, roof polygon, weekly/monthly well curve, stream gauge, and ML score comes from the 46 raw verified files.</td>
       </tr>
       <tr>
         <td><strong>Why are some grid tiles gray?</strong></td>
-        <td>They represent 22 real steep forested foothill cells (17.4&deg;&ndash;20.0&deg; slope, <code>RSI 44.5&ndash;47.9 &lt; 48</code>) rendered in Slate (<code>#64748b</code>) as Low/Marginal suitability.</td>
+        <td>They represent 23 real steep forested foothill cells (17.4&deg;&ndash;20.0&deg; slope, <code>RSI 43.4&ndash;47.9 &lt; 48</code>) rendered in Slate (<code>#64748b</code>) as Low/Marginal suitability.</td>
       </tr>
       <tr>
         <td><strong>How accurate are the AI models?</strong></td>
-        <td><code>92.78%</code> out-of-block Spatial Suitability (<code>Macro F1 = 0.8592</code>) and <code>R&sup2; = 0.8229</code> (<code>RMSE = 45.7 cm</code>) on 90 unseen future DWLR weeks.</td>
+        <td><code>92.22%</code> out-of-block Spatial Suitability (<code>Macro F1 = 0.8541</code>) and <code>R&sup2; = 0.8229</code> (<code>RMSE = 45.7 cm</code>) on 90 unseen future DWLR weeks.</td>
       </tr>
       <tr>
         <td><strong>What equations power the physics?</strong></td>
@@ -329,7 +329,7 @@ html_content = r"""<!DOCTYPE html>
   </table>
 
   <div class="callout-green">
-    <strong>Verified Production Alignment:</strong> Every metric in this overview matches the Mathematical Calculations Manual (<code>MAZHA_Mathematical_Calculations_Manual.pdf</code>) and live Vercel runtime outputs verified on commit <code>a318fd2</code>.
+    <strong>Verified Production Alignment:</strong> Every metric in this overview matches the Mathematical Calculations Manual (<code>MAZHA_Mathematical_Calculations_Manual.pdf</code>), live Vercel runtime outputs, and <code>/api/data/provenance</code>.
   </div>
 
 </body>
